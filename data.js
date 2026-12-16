@@ -10,10 +10,11 @@
 const PORTFOLIO = {
   name: "Solomon Adepoju",
   shortName: "Solomon",
-  roles: ["Full-Stack Developer", "Python & JavaScript Developer", "AI-Powered App Builder", "Business-Minded Problem Solver"],
+  roles: ["Full-Stack Developer", "React & TypeScript Developer", "Python & JavaScript Developer", "AI-Powered App Builder", "Business-Minded Problem Solver"],
   location: "Milton Keynes, UK · Open to relocation",
   intro:
     "I build web applications end to end, from the interface people use to the data and services behind it. " +
+    "Recently that's meant a booking system for a hair studio and an AI visual search app, both live on my own domain. " +
     "My Business Technology degree taught me to start from the business problem, then pick the right technology to solve it.",
 
   email: "sadepoju0@outlook.com",
@@ -25,13 +26,16 @@ const PORTFOLIO = {
   stats: [
     { value: 3, label: "Years studying business & technology" },
     { value: 22, label: "University modules completed" },
-    { value: 2, label: "Live projects deployed" },
+    { value: 3, label: "Live projects deployed" },
   ],
 
   about: [
     "I'm a self-taught full-stack developer based in Milton Keynes. Since graduating, I've been building real, deployed " +
       "projects and learning the whole journey: planning, building the front end and back end, handling data, and putting " +
       "it live on my own domain.",
+    "My latest project, Book the Look, is a full booking system for a hair studio: customer accounts, an owner dashboard, " +
+      "email reminders and an AI help assistant, with the database itself guaranteeing that no time slot can be double-booked. " +
+      "I built it in phases, testing as I went, and it runs on Cloudflare Workers with automatic checks on every push.",
     "My degree combined technology with business: web application development, SQL, cloud computing with AWS, systems " +
       "analysis, data analytics and project management. That means I can talk to stakeholders, turn requirements into " +
       "a working product, and understand why it matters to the business.",
@@ -39,15 +43,33 @@ const PORTFOLIO = {
 
   // What employers look for: grouped so a recruiter can scan quickly
   skills: [
-    { group: "Languages", items: ["Python", "JavaScript", "HTML", "CSS", "SQL"] },
-    { group: "Front end", items: ["Responsive design", "Accessibility", "Progressive Web Apps"] },
-    { group: "Back end & data", items: ["REST/JSON APIs", "Database design", "Web scraping", "Vector databases"] },
-    { group: "Cloud & DevOps", items: ["Git & GitHub", "Vercel", "Cloudflare", "AWS", "Continuous deployment"] },
-    { group: "AI & data", items: ["Machine learning models", "Computer vision", "Data analysis", "Power BI", "Excel"] },
+    { group: "Languages", items: ["Python", "JavaScript", "TypeScript", "HTML", "CSS", "SQL"] },
+    { group: "Front end", items: ["React", "Vite", "Responsive design", "Accessibility", "Progressive Web Apps"] },
+    { group: "Back end & data", items: ["REST/JSON APIs", "Hono", "Database design", "SQLite (Cloudflare D1)", "Authentication & security", "Email notifications", "Scheduled jobs (cron)", "Web scraping", "Vector databases"] },
+    { group: "Cloud & DevOps", items: ["Git & GitHub", "GitHub Actions (CI)", "Automated testing", "Cloudflare Workers", "Cloudflare", "Vercel", "AWS", "Continuous deployment"] },
+    { group: "AI & data", items: ["LLM integration", "Machine learning models", "Computer vision", "Data analysis", "Power BI", "Excel"] },
     { group: "Professional", items: ["Requirements gathering", "Systems analysis", "Agile / Scrum", "Project management", "GDPR & data protection"] },
   ],
 
   projects: [
+    {
+      title: "Book the Look: hair studio booking system",
+      year: "2026",
+      summary: "A full-stack booking site for a hair studio: customers pick a style and a free time, and the owner confirms requests, messages customers and sets their own hours.",
+      problem: "Small studios often take bookings by DM and phone, which leads to double-bookings, missed messages and no-shows.",
+      built: [
+        "A booking flow with services, add-ons and a calendar that only shows start times that fit, with one shared pricing function so the price shown is always the price saved.",
+        "No double-booking, enforced by the database: each booking claims its 30-minute blocks in one transaction, so only one of several simultaneous requests can win.",
+        "An owner dashboard to confirm or decline requests, message customers, see every email and text sent, and set weekly hours and days off.",
+        "Customer accounts with My bookings and self-cancel, confirmation emails, and hourly reminder jobs that never send twice.",
+        "A help chat with instant scripted answers, plus an AI assistant that only answers from the studio's real data.",
+        "Secure sign-in (salted password hashing, HttpOnly cookies, lockout, CSRF checks), 41 unit tests and CI on every push, all running on free tiers.",
+      ],
+      learned: "How to design for correctness when many people act at once, and how to build secure accounts and a real admin workflow end to end.",
+      stack: ["TypeScript", "React", "Vite", "Hono", "Cloudflare Workers", "SQL", "SQLite (Cloudflare D1)", "Database design", "REST/JSON APIs", "Authentication & security", "Email notifications", "Scheduled jobs (cron)", "LLM integration", "Progressive Web Apps", "Responsive design", "Automated testing", "GitHub Actions (CI)", "Git & GitHub", "Cloudflare"],
+      live: "https://bookthelook.fsdportfolio.com",
+      code: "https://github.com/DamiA0/bookthelook",
+    },
     {
       title: "MatchTheFit: AI hoodie visual search",
       year: "2026",

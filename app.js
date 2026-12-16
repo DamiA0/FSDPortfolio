@@ -155,11 +155,25 @@ function renderProjects(filter = "All") {
     : `<p class="empty">No projects with that technology yet.</p>`;
 }
 
-const allTags = ["All", ...new Set(P.projects.flatMap((p) => p.stack))];
+// Most-used technologies first; only the top few show until "More" is clicked
+const tagCount = {};
+P.projects.forEach((p) => p.stack.forEach((t) => (tagCount[t] = (tagCount[t] || 0) + 1)));
+const allTags = ["All", ...Object.keys(tagCount).sort((a, b) => tagCount[b] - tagCount[a])];
+const FILTERS_SHOWN = 9; // "All" + 8
 $("filters").innerHTML = allTags
-  .map((t) => `<button type="button" class="filter" aria-pressed="${t === "All"}" data-filter="${esc(t)}">${esc(t)}</button>`)
-  .join("");
+  .map((t, i) => `<button type="button" class="filter" aria-pressed="${t === "All"}" data-filter="${esc(t)}"${i >= FILTERS_SHOWN ? " hidden" : ""}>${esc(t)}</button>`)
+  .join("") +
+  (allTags.length > FILTERS_SHOWN ? `<button type="button" class="filter" id="more-filters" aria-expanded="false">More ▾</button>` : "");
 $("filters").addEventListener("click", (e) => {
+  if (e.target.id === "more-filters") {
+    const open = e.target.getAttribute("aria-expanded") === "false";
+    document.querySelectorAll(".filter[data-filter]").forEach((f, i) => {
+      if (i >= FILTERS_SHOWN) f.hidden = !open && f.getAttribute("aria-pressed") !== "true";
+    });
+    e.target.setAttribute("aria-expanded", open);
+    e.target.textContent = open ? "Fewer ▴" : "More ▾";
+    return;
+  }
   const b = e.target.closest(".filter");
   if (!b) return;
   document.querySelectorAll(".filter").forEach((f) => f.setAttribute("aria-pressed", f === b));
@@ -290,11 +304,23 @@ const commands = {
   help: () => print(
     "Available commands:\n" +
     "  about      who I am\n  skills     what I work with\n  projects   things I've built\n" +
+    "  open N     open project N's live site\n" +
     "  education  my degree\n  contact    get in touch\n  github     open my GitHub\n" +
     "  cv         download my CV\n  theme      switch light/dark\n  clear      clear the screen"),
   about: () => { print(esc(P.about[0])); scrollTo("about"); },
   skills: () => { print(P.skills.map((s) => `${esc(s.group)}: ${s.items.map(esc).join(", ")}`).join("\n")); scrollTo("skills"); },
-  projects: () => { print(P.projects.map((p, i) => `[${i + 1}] ${esc(p.title)}`).join("\n")); scrollTo("projects"); },
+  projects: () => {
+    print(P.projects.map((p, i) => `[${i + 1}] ${esc(p.title)}`).join("\n") +
+      `\n<span class="muted">Type "open 1" to visit a live site.</span>`);
+    scrollTo("projects");
+  },
+  open: (arg) => {
+    const p = P.projects[Number(arg) - 1];
+    if (!p) return print(`Usage: open N, where N is 1 to ${P.projects.length}. Type "projects" to see the list.`);
+    if (!p.live) return print(`${esc(p.title)} has no live site yet.`);
+    print(`Opening ${esc(p.title)}…`);
+    window.open(p.live, "_blank", "noopener");
+  },
   education: () => { print(`${esc(E.degree)}\n${esc(E.school)}, ${esc(E.dates)}`); scrollTo("education"); },
   contact: () => { print(`Email: ${esc(P.email)}`); scrollTo("contact"); },
   github: () => { print("Opening GitHub…"); window.open(P.github, "_blank", "noopener"); },
@@ -318,8 +344,8 @@ $("term-form").addEventListener("submit", (e) => {
   if (!raw) return;
   history.push(raw); hIndex = history.length;
   print(`<span class="cmd">&gt; ${esc(raw)}</span>`);
-  const cmd = raw.toLowerCase().split(" ")[0];
-  (commands[cmd] || (() => print(`Command not found: ${esc(cmd)}. Type "help".`)))();
+  const [cmd, arg] = raw.toLowerCase().split(/\s+/);
+  (commands[cmd] || (() => print(`Command not found: ${esc(cmd)}. Type "help".`)))(arg);
 });
 $("term-in").addEventListener("keydown", (e) => {
   if (e.key === "ArrowUp" && hIndex > 0) { hIndex--; e.target.value = history[hIndex]; e.preventDefault(); }
