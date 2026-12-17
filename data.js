@@ -26,7 +26,7 @@ const PORTFOLIO = {
   stats: [
     { value: 3, label: "Years studying business & technology" },
     { value: 22, label: "University modules completed" },
-    { value: 3, label: "Live projects deployed" },
+    { value: 4, label: "Live projects deployed" },
   ],
 
   about: [
@@ -45,13 +45,31 @@ const PORTFOLIO = {
   skills: [
     { group: "Languages", items: ["Python", "JavaScript", "TypeScript", "HTML", "CSS", "SQL"] },
     { group: "Front end", items: ["React", "Vite", "Responsive design", "Accessibility", "Progressive Web Apps"] },
-    { group: "Back end & data", items: ["REST/JSON APIs", "Hono", "Database design", "SQLite (Cloudflare D1)", "Authentication & security", "Email notifications", "Scheduled jobs (cron)", "Web scraping", "Vector databases"] },
+    { group: "Back end & data", items: ["REST/JSON APIs", "Payments (Stripe)", "Hono", "Database design", "SQLite (Cloudflare D1)", "Authentication & security", "Email notifications", "Scheduled jobs (cron)", "Web scraping", "Vector databases"] },
     { group: "Cloud & DevOps", items: ["Git & GitHub", "GitHub Actions (CI)", "Automated testing", "Cloudflare Workers", "Cloudflare", "Vercel", "AWS", "Continuous deployment"] },
     { group: "AI & data", items: ["LLM integration", "Machine learning models", "Computer vision", "Data analysis", "Power BI", "Excel"] },
     { group: "Professional", items: ["Requirements gathering", "Systems analysis", "Agile / Scrum", "Project management", "GDPR & data protection"] },
   ],
 
   projects: [
+    {
+      title: "DripGalore: full-stack streetwear shop",
+      year: "2026",
+      summary: "A demo streetwear shop with a real back end: product filters, basket, Stripe test checkout, customer accounts with order history, an AI help assistant and an admin area.",
+      problem: "I wanted one project that shows the whole job of a full-stack developer, not just a front end: a database, an API that doesn't trust the browser, payments, sign-in and automated tests, all on free tiers.",
+      built: [
+        "A shop with filters, sorting and pagination kept in the web address, a basket saved in the browser, and free-delivery rules shared by the front and back end.",
+        "Stripe Checkout in test mode where the server re-prices every item from the database, so editing the basket in the browser can't change what's charged; a webhook marks orders as paid.",
+        "Customer accounts and an owner-only admin area with Clerk: the Worker verifies each sign-in, saves orders to the right account, and only lets verified emails on an allow-list manage products and orders.",
+        "A help drawer with instant scripted answers and an AI fallback (Workers AI), protected by Cloudflare Turnstile and daily caps so bots can't use up the free allowance.",
+        "An installable PWA that works offline, tested for WCAG 2.1 AA with axe, scoring 96+ on Lighthouse mobile and 100 for accessibility, best practices and SEO.",
+        "99 unit tests (Vitest) and 24 browser tests (Playwright) running in GitHub Actions on every push, with automatic deploys to Cloudflare.",
+      ],
+      learned: "How to design an API that never trusts the browser, how to add sign-in and admin access safely, and how to protect a free AI service from abuse.",
+      stack: ["TypeScript", "React", "Vite", "Cloudflare Workers", "SQL", "SQLite (Cloudflare D1)", "Database design", "REST/JSON APIs", "Payments (Stripe)", "Authentication & security", "LLM integration", "Progressive Web Apps", "Responsive design", "Accessibility", "Automated testing", "GitHub Actions (CI)", "Git & GitHub", "Cloudflare", "Continuous deployment"],
+      live: "https://dripgalore.fsdportfolio.com",
+      code: "https://github.com/DamiA0/dripgalore",
+    },
     {
       title: "Book the Look: hair studio booking system",
       year: "2026",
