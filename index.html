@@ -100,6 +100,7 @@
     <!-- ===== Projects ===== -->
     <section id="projects" class="section container reveal">
       <h2>Projects</h2>
+      <p class="reviews-total" id="reviews-total" hidden></p>
       <div class="filters" id="filters" role="group" aria-label="Filter projects by technology"></div>
       <div id="projects-list" class="projects"></div>
     </section>
@@ -109,11 +110,8 @@
       <h2>Education</h2>
       <div class="card edu-card">
         <div class="edu-head" id="edu-head"></div>
-        <h3 class="sub">Skills I gained</h3>
-        <div id="edu-skills"></div>
-        <h3 class="sub">Modules</h3>
-        <div class="tabs" role="tablist" id="year-tabs"></div>
-        <div id="year-panel" role="tabpanel"></div>
+        <p class="edu-intro" id="edu-intro"></p>
+        <div id="edu-modules" class="edu-modules"></div>
       </div>
     </section>
 
@@ -137,6 +135,7 @@
   </div>
 
   <script src="/data.js"></script>
+  <script src="/shared.js"></script>
   <script src="/app.js"></script>
 </body>
 </html>

@@ -1,0 +1,4 @@
+reviews-api/
+.venv/
+make_icons.py
+.claude/

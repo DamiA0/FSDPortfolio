@@ -5,7 +5,7 @@
 //  below (v1 → v2) so visitors get the new version.
 // =============================================================
 
-const CACHE = "portfolio-v6";
+const CACHE = "portfolio-v7";
 
 const FILES = [
   "/",
@@ -13,6 +13,9 @@ const FILES = [
   "/styles.css",
   "/data.js",
   "/app.js",
+  "/shared.js",
+  "/review.html",
+  "/review-page.js",
   "/manifest.webmanifest",
   "/icons/icon-192.png",
   "/icons/icon-512.png",
@@ -43,11 +46,15 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put("/index.html", copy));
+          // Keep a copy of each page for offline use (not the review form or admin page)
+          const path = new URL(req.url).pathname;
+          if (res.ok && !/^\/(admin|write-review)/.test(path)) {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(path, copy));
+          }
           return res;
         })
-        .catch(() => caches.match("/index.html"))
+        .catch(async () => (await caches.match(new URL(req.url).pathname)) || caches.match("/index.html"))
     );
     return;
   }

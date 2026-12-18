@@ -5,3 +5,9 @@ __pycache__/
 # Windows / editor clutter
 Thumbs.db
 .vscode/
+# Reviews API: dependencies, local database and secrets
+reviews-api/node_modules/
+.wrangler/
+reviews-api/.wrangler/
+reviews-api/.dev.vars
+reviews-api/ADMIN-KEY.txt

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Review links | Admin</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("theme"); } catch (e) {}
+      if (!t) t = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main">
+      <a href="/" class="logo">SA<span>.</span></a>
+      <span class="back-link">Review links</span>
+      <div class="nav-actions">
+        <button id="sign-out" class="btn btn-small btn-outline" hidden>Sign out</button>
+        <button id="theme-btn" class="icon-btn" aria-label="Switch light or dark theme">☀</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="container page">
+    <!-- Sign in -->
+    <form id="login" class="card review-form narrow-card" hidden>
+      <h1>Review links</h1>
+      <p class="muted">Enter your admin key to make and manage review links.</p>
+      <label class="field">
+        <span>Admin key</span>
+        <input type="password" name="key" required autocomplete="current-password">
+      </label>
+      <p class="form-error" id="login-error" role="alert" hidden></p>
+      <button type="submit" class="btn">Sign in</button>
+    </form>
+
+    <!-- Signed in -->
+    <div id="admin" hidden>
+      <form id="create" class="card review-form">
+        <h1>Make a review link</h1>
+        <p class="muted">Each link works once. Send it to your client, and their review goes live as soon as they post it.</p>
+        <div class="field-row">
+          <label class="field">
+            <span>Project</span>
+            <select name="project" id="project-select" required></select>
+          </label>
+          <label class="field">
+            <span>Client's name</span>
+            <input type="text" name="clientName" maxlength="80" required placeholder="e.g. Jane Smith">
+          </label>
+        </div>
+        <p class="form-error" id="create-error" role="alert" hidden></p>
+        <button type="submit" class="btn">Make link</button>
+
+        <div id="new-link" class="new-link" hidden aria-live="polite">
+          <p><strong>Link for <span id="new-link-name"></span>:</strong></p>
+          <div class="link-box">
+            <input type="text" id="new-link-url" readonly aria-label="Review link">
+            <button type="button" class="btn btn-small" id="copy-new">Copy</button>
+            <a class="btn btn-small btn-outline" id="email-new" href="#">Email it</a>
+          </div>
+        </div>
+      </form>
+
+      <section class="page-section">
+        <h2>Your links and reviews</h2>
+        <div id="invites"><p class="empty">Loading…</p></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="/data.js"></script>
+  <script src="/shared.js"></script>
+  <script src="/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "portfolio-reviews",
+  "private": true,
+  "type": "module",
+  "description": "Client reviews API for the portfolio (Cloudflare Worker + D1).",
+  "scripts": {
+    "dev": "wrangler dev --port 8787",
+    "deploy": "wrangler deploy",
+    "db:migrate:local": "wrangler d1 migrations apply portfolio-reviews-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply portfolio-reviews-db --remote"
+  },
+  "devDependencies": {
+    "wrangler": "^4.174.0"
+  }
+}

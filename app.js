@@ -9,9 +9,7 @@ const $ = (id) => document.getElementById(id);
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 document.documentElement.classList.add("js");
 
-// Escape text so nothing in data.js can break the page
-const esc = (s) =>
-  String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+// esc, starsHTML, api, shortTitle and the theme toggle come from shared.js
 
 const link = (href, text, cls = "") =>
   `<a href="${esc(href)}" class="${cls}" ${href.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>${esc(text)}</a>`;
@@ -88,8 +86,8 @@ $("skills-grid").innerHTML = P.skills
 const skillIndex = {};
 const addUse = (skill, use) => (skillIndex[skill] = skillIndex[skill] || []).push(use);
 P.projects.forEach((p, i) => p.stack.forEach((s) => addUse(s, { type: "Project", title: p.title, project: i })));
-P.education.years.forEach((y, yi) =>
-  y.modules.forEach((m) => m.skills.forEach((s) => addUse(s, { type: `Uni · ${y.label}`, title: m.name, year: yi })))
+P.education.modules.forEach((m, mi) =>
+  m.skills.forEach((s) => addUse(s, { type: `Uni · ${m.year}`, title: m.name, module: mi }))
 );
 
 function showSkill(skill) {
@@ -109,7 +107,7 @@ function showSkill(skill) {
     a.addEventListener("click", () => {
       const u = uses[Number(a.dataset.use)];
       if (u.project !== undefined) goToProject(u.project);
-      else goToModule(u.year, u.title);
+      else goToModule(u.module);
     })
   );
 }
@@ -134,9 +132,11 @@ function renderProjects(filter = "All") {
         const links = [];
         if (p.live) links.push(link(p.live, "Live demo ↗", "btn btn-small"));
         if (p.code) links.push(link(p.code, "Source code", "btn btn-small btn-outline"));
+        if (p.id) links.push(link(`review.html?p=${encodeURIComponent(p.id)}`, "Reviews & screenshots", "btn btn-small btn-outline"));
         return `
           <article class="card project fade-in" id="project-${i}">
             <div class="project-top"><h3>${esc(p.title)}</h3><span class="year">${esc(p.year || "")}</span></div>
+            ${p.id ? `<a class="rating" href="review.html?p=${encodeURIComponent(p.id)}" data-rating="${esc(p.id)}" hidden></a>` : ""}
             <p class="summary">${esc(p.summary)}</p>
             <h4>The problem</h4>
             <p>${esc(p.problem)}</p>
@@ -153,6 +153,41 @@ function renderProjects(filter = "All") {
           </article>`;
       }).join("")
     : `<p class="empty">No projects with that technology yet.</p>`;
+  showRatings();
+}
+
+// =============================================================
+//  REVIEWS: star rating on each project and an overall total
+// =============================================================
+let reviewSummary = null; // { projectId: { count, average } }, filled from the reviews API
+
+function showRatings() {
+  if (!reviewSummary) return;
+  document.querySelectorAll(".rating[data-rating]").forEach((el) => {
+    const r = reviewSummary[el.dataset.rating];
+    el.hidden = !r || !r.count;
+    if (r && r.count) {
+      el.innerHTML = `${starsHTML(r.average)}<span>${r.average.toFixed(1)} · ${plural(r.count, "review")}</span>`;
+      el.setAttribute("aria-label", `Rated ${r.average.toFixed(1)} out of 5 from ${plural(r.count, "review")}. See reviews`);
+    }
+  });
+
+  // Overall: every review across every project
+  const all = Object.values(reviewSummary);
+  const count = all.reduce((n, r) => n + r.count, 0);
+  const total = $("reviews-total");
+  total.hidden = count === 0;
+  if (count) {
+    const average = all.reduce((s, r) => s + r.average * r.count, 0) / count;
+    total.innerHTML = `${starsHTML(average, "stars-lg")}<strong>${average.toFixed(1)}</strong>` +
+      `<span>average from ${plural(count, "client review")} across ${plural(all.length, "project")}</span>`;
+  }
+}
+
+if (REVIEWS_API) {
+  api("/summary")
+    .then((data) => { reviewSummary = data.projects || {}; showRatings(); })
+    .catch(() => {}); // if reviews can't load, the page simply shows no ratings
 }
 
 // Most-used technologies first; only the top few show until "More" is clicked
@@ -201,80 +236,43 @@ function goToProject(i) {
 }
 
 // =============================================================
-//  EDUCATION: skills gained + year tabs + expandable modules
+//  EDUCATION: the modules most relevant to full-stack work,
+//  each with how it connects and where I've used it
 // =============================================================
 const E = P.education;
 $("edu-head").innerHTML = `
   <div><h3>${esc(E.degree)}</h3><p>${esc(E.school)}</p></div><p>${esc(E.dates)}</p>`;
+$("edu-intro").textContent = E.intro || "";
 
-// Every skill covered by the degree
-const degreeSkills = {};
-E.years.forEach((y) => y.modules.forEach((m) => m.skills.forEach((s) => (degreeSkills[s] = (degreeSkills[s] || 0) + 1))));
+const projectIndex = Object.fromEntries(P.projects.map((p, i) => [p.id, i]));
 
-// Show the top 12 first (key modules count double), with a button to show the rest
-const keyWeight = {};
-E.years.forEach((y) => y.modules.forEach((m) => m.skills.forEach((s) => (keyWeight[s] = (keyWeight[s] || 0) + (m.key ? 2 : 1)))));
-const sortedSkills = Object.keys(degreeSkills).sort((a, b) => keyWeight[b] - keyWeight[a]);
-function renderEduSkills(all) {
-  const list = all ? sortedSkills : sortedSkills.slice(0, 12);
-  $("edu-skills").innerHTML = chips(list) + (sortedSkills.length > 12
-    ? `<button type="button" class="show-all" id="show-all">${all ? "Show fewer ▴" : `Show all ${sortedSkills.length} skills ▾`}</button>` : "");
-  const b = $("show-all");
-  if (b) b.addEventListener("click", () => renderEduSkills(!all));
-}
-renderEduSkills(false);
-
-$("year-tabs").innerHTML = E.years
-  .map((y, i) => `<button type="button" class="tab" role="tab" id="tab-${i}" aria-selected="${i === 0}" data-year="${i}">${esc(y.label)} <small>${esc(y.dates)}</small></button>`)
+$("edu-modules").innerHTML = E.modules
+  .map((m, mi) => {
+    const used = (m.usedIn || []).filter((id) => id in projectIndex);
+    return `
+      <article class="edu-module" id="module-${mi}" tabindex="-1">
+        <div class="edu-module-top"><h4>${esc(m.name)}</h4><span class="badge">${esc(m.year)}</span></div>
+        <p class="connection"><strong>How it connects:</strong> ${esc(m.connection)}</p>
+        ${chips(m.skills)}
+        ${used.length ? `<p class="used-in"><span>Used in</span>${used
+          .map((id) => `<button type="button" class="used-link" data-project="${projectIndex[id]}">${esc(shortTitle(P.projects[projectIndex[id]]))} →</button>`)
+          .join("")}</p>` : ""}
+      </article>`;
+  })
   .join("");
 
-function showYear(i) {
-  document.querySelectorAll(".tab").forEach((t) => t.setAttribute("aria-selected", t.dataset.year == i));
-  $("year-panel").setAttribute("aria-labelledby", `tab-${i}`);
-  const mods = [...E.years[i].modules].sort((a, b) => (b.key ? 1 : 0) - (a.key ? 1 : 0));
-  $("year-panel").innerHTML = `<div class="modules fade-in">${mods
-    .map((m) => `
-      <div class="module" role="button" tabindex="0" aria-expanded="false" data-module="${esc(m.name)}">
-        <div class="module-name"><span>${m.key ? '<span class="star" title="Key module">★</span> ' : ""}${esc(m.name)}</span><span class="plus">+</span></div>
-        <div class="module-more"><p>${esc(m.about)}</p>${chips(m.skills)}</div>
-      </div>`)
-    .join("")}</div>`;
-}
-$("year-tabs").addEventListener("click", (e) => {
-  const t = e.target.closest(".tab");
-  if (t) showYear(Number(t.dataset.year));
-});
-$("year-tabs").addEventListener("keydown", (e) => {
-  if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-  const cur = Number(document.querySelector('.tab[aria-selected="true"]').dataset.year);
-  const next = (cur + (e.key === "ArrowRight" ? 1 : -1) + E.years.length) % E.years.length;
-  showYear(next);
-  $(`tab-${next}`).focus();
+$("edu-modules").addEventListener("click", (e) => {
+  const b = e.target.closest(".used-link");
+  if (b) goToProject(Number(b.dataset.project));
 });
 
-function toggleModule(card, force) {
-  const open = force ?? card.getAttribute("aria-expanded") === "false";
-  card.setAttribute("aria-expanded", open);
-  card.querySelector(".plus").textContent = open ? "−" : "+";
-}
-$("year-panel").addEventListener("click", (e) => {
-  if (e.target.closest(".chip")) return; // chips open the skill explorer instead
-  const card = e.target.closest(".module");
-  if (card) toggleModule(card);
-});
-$("year-panel").addEventListener("keydown", (e) => {
-  const card = e.target.closest(".module");
-  if (card && e.target === card && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggleModule(card); }
-});
-showYear(0);
-
-function goToModule(yearIndex, name) {
-  showYear(yearIndex);
-  const card = [...document.querySelectorAll(".module")].find((m) => m.dataset.module === name);
+function goToModule(i) {
+  const card = $(`module-${i}`);
   if (!card) return;
-  toggleModule(card, true);
   card.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "center" });
-  card.focus();
+  card.focus({ preventScroll: true });
+  card.classList.add("highlight");
+  setTimeout(() => card.classList.remove("highlight"), 2000);
 }
 
 // =============================================================
@@ -353,17 +351,8 @@ $("term-in").addEventListener("keydown", (e) => {
 });
 
 // =============================================================
-//  THEME, MENU, SCROLL EFFECTS
+//  MENU, SCROLL EFFECTS (the theme toggle is in shared.js)
 // =============================================================
-const setThemeIcon = () => ($("theme-btn").textContent = document.documentElement.dataset.theme === "light" ? "☾" : "☀");
-function toggleTheme() {
-  const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
-  document.documentElement.dataset.theme = next;
-  try { localStorage.setItem("theme", next); } catch (_) {}
-  setThemeIcon();
-}
-$("theme-btn").addEventListener("click", toggleTheme);
-setThemeIcon();
 
 const menuBtn = $("menu-btn"), navLinks = $("nav-links");
 menuBtn.addEventListener("click", () => {
