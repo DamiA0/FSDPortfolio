@@ -46,17 +46,19 @@ const PORTFOLIO = {
 
   // What employers look for: grouped so a recruiter can scan quickly
   skills: [
-    { group: "Languages", items: ["Python", "JavaScript", "TypeScript", "HTML", "CSS", "SQL"] },
-    { group: "Front end", items: ["React", "Vite", "Responsive design", "Accessibility", "Progressive Web Apps"] },
-    { group: "Back end & data", items: ["REST/JSON APIs", "Payments (Stripe)", "Hono", "Database design", "SQLite (Cloudflare D1)", "Authentication & security", "Email notifications", "Scheduled jobs (cron)", "Web scraping", "Vector databases"] },
-    { group: "Cloud & DevOps", items: ["Git & GitHub", "GitHub Actions (CI)", "Automated testing", "Cloudflare Workers", "Cloudflare", "Vercel", "AWS", "Continuous deployment"] },
-    { group: "AI", items: ["LLM integration", "Machine learning models", "Computer vision"] },
-    { group: "Professional", items: ["Requirements gathering", "Systems analysis", "Agile / Scrum", "Project management", "GDPR & data protection"] },
+    { group: "Languages", icon: "code", items: ["Python", "JavaScript", "TypeScript", "HTML", "CSS", "SQL"] },
+    { group: "Front end", icon: "layout", items: ["React", "Vite", "Responsive design", "Accessibility", "Progressive Web Apps"] },
+    { group: "Back end & data", icon: "database", items: ["REST/JSON APIs", "Payments (Stripe)", "Hono", "Database design", "SQLite (Cloudflare D1)", "Authentication & security", "Email notifications", "Scheduled jobs (cron)", "Web scraping", "Vector databases"] },
+    { group: "Cloud & DevOps", icon: "cloud", items: ["Git & GitHub", "GitHub Actions (CI)", "Automated testing", "Cloudflare Workers", "Cloudflare", "Vercel", "AWS", "Continuous deployment"] },
+    { group: "AI", icon: "spark", items: ["LLM integration", "Machine learning models", "Computer vision"] },
+    { group: "Professional", icon: "briefcase", items: ["Requirements gathering", "Systems analysis", "Agile / Scrum", "Project management", "GDPR & data protection"] },
   ],
 
   projects: [
     {
       id: "dripgalore", // used in review links: don't change once reviews exist
+      kind: "demo", // "demo", "personal" or "client": shown on the review page
+      note: "DripGalore is a demo shop I designed and built myself to show my full-stack skills. It isn't a real business: nothing is for sale, and checkout runs on Stripe in test mode.",
       title: "DripGalore: full-stack streetwear shop",
       year: "2026",
       summary: "A demo streetwear shop with a real back end: product filters, basket, Stripe test checkout, customer accounts with order history, an AI help assistant and an admin area.",
@@ -86,6 +88,8 @@ const PORTFOLIO = {
     },
     {
       id: "bookthelook",
+      kind: "demo",
+      note: "Book the Look is a demo site I designed and built myself to show my full-stack skills. The hair studio is invented, so bookings and messages aren't real appointments.",
       title: "Book the Look: hair studio booking system",
       year: "2026",
       summary: "A full-stack booking site for a hair studio: customers pick a style and a free time, and the owner confirms requests, messages customers and sets their own hours.",
@@ -118,6 +122,8 @@ const PORTFOLIO = {
     },
     {
       id: "matchthefit",
+      kind: "personal",
+      note: "MatchTheFit is a personal project I designed and built myself. It isn't a business or client work, and the hoodies it finds belong to the shops that sell them.",
       title: "MatchTheFit: AI hoodie visual search",
       year: "2026",
       summary: "Upload a photo of a hoodie you like and MatchTheFit finds similar hoodies for sale, with prices and links to buy.",
@@ -141,6 +147,8 @@ const PORTFOLIO = {
     },
     {
       id: "portfolio",
+      kind: "personal",
+      note: "This is my own portfolio site, designed and built by me for my own use.",
       title: "This portfolio: an interactive, installable PWA",
       year: "2026",
       summary: "The site you're on: interactive, accessible, works offline and installs like an app on phones and desktops.",

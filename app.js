@@ -78,10 +78,6 @@ if (!reducedMotion) setTimeout(runCounters, 400);
 // =============================================================
 $("about-text").innerHTML = P.about.map((p) => `<p>${esc(p)}</p>`).join("");
 
-$("skills-grid").innerHTML = P.skills
-  .map((s) => `<div class="card"><h3>${esc(s.group)}</h3>${chips(s.items)}</div>`)
-  .join("");
-
 // Build an index: skill name -> everywhere it appears
 const skillIndex = {};
 const addUse = (skill, use) => (skillIndex[skill] = skillIndex[skill] || []).push(use);
@@ -89,20 +85,85 @@ P.projects.forEach((p, i) => p.stack.forEach((s) => addUse(s, { type: "Project",
 P.education.modules.forEach((m, mi) =>
   m.skills.forEach((s) => addUse(s, { type: `Uni · ${m.year}`, title: m.name, module: mi }))
 );
+const projectCount = (skill) => (skillIndex[skill] || []).filter((u) => u.project !== undefined).length;
+
+// Simple line icons for each skill group (set "icon" on a group in data.js)
+const ICONS = {
+  code: '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/>',
+  layout: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M9 9v11"/>',
+  database: '<ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v6.5c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V5.5M4.5 12v6.5c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8V12"/>',
+  cloud: '<path d="M7 19h10.5a4.5 4.5 0 0 0 .6-8.96A6.5 6.5 0 0 0 5.6 12.2 3.5 3.5 0 0 0 7 19z"/>',
+  spark: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>',
+  briefcase: '<rect x="3" y="7.5" width="18" height="12.5" rx="2.5"/><path d="M9 7.5V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5v2M3 13h18"/>',
+};
+const iconSVG = (name) =>
+  `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS[name] || ICONS.code}</svg>`;
+
+// A skill chip: filled with a count if used in projects, outlined if it came from university
+function skillChip(skill) {
+  const n = projectCount(skill);
+  return `<li><button type="button" class="chip${n ? "" : " chip-study"}" data-skill="${esc(skill)}"` +
+    ` aria-label="${esc(skill)}: ${n ? `used in ${plural(n, "project")}` : "learned at university"}">` +
+    `${esc(skill)}${n ? `<span class="chip-count" aria-hidden="true">${n}</span>` : ""}</button></li>`;
+}
+
+// Core stack: the skills used in the most projects
+const allSkills = P.skills.flatMap((g) => g.items);
+const core = [...allSkills].sort((a, b) => projectCount(b) - projectCount(a)).filter((s) => projectCount(s) > 1).slice(0, 8);
+$("core-stack").innerHTML = core.length ? `
+  <div class="core-head">
+    <h3>Core stack</h3>
+    <p>What I reach for most, by how many of my ${P.projects.length} projects use it.</p>
+  </div>
+  <ul class="core-list">${core.map((s) => {
+    const n = projectCount(s);
+    return `<li><button type="button" class="core-skill" data-skill="${esc(s)}">
+      <span class="core-name">${esc(s)}</span>
+      <span class="core-meter" aria-hidden="true"><span style="width:${(n / P.projects.length) * 100}%"></span></span>
+      <span class="core-count">${n} of ${P.projects.length} projects</span>
+    </button></li>`;
+  }).join("")}</ul>` : "";
+
+$("skills-grid").innerHTML = P.skills
+  .map((g) => {
+    const fromUni = g.items.filter((s) => !projectCount(s)).length;
+    return `
+      <div class="card skill-group">
+        <div class="skill-group-head">
+          <span class="skill-icon">${iconSVG(g.icon)}</span>
+          <div><h3>${esc(g.group)}</h3>
+            <p>${plural(g.items.length, "skill")}${fromUni ? ` · ${fromUni} from university` : " · all used in projects"}</p></div>
+        </div>
+        <ul class="chips">${g.items.map(skillChip).join("")}</ul>
+      </div>`;
+  })
+  .join("");
 
 function showSkill(skill) {
   const panel = $("skill-panel");
   const uses = skillIndex[skill] || [];
-  document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("selected", c.dataset.skill === skill));
+  document.querySelectorAll("[data-skill]").forEach((c) => c.classList.toggle("selected", c.dataset.skill === skill));
+  const list = (items) => `<ul>${items
+    .map((u) => `<li><span class="badge">${esc(u.type)}</span><a data-use="${uses.indexOf(u)}">${esc(u.title)}</a></li>`)
+    .join("")}</ul>`;
+  const projects = uses.filter((u) => u.project !== undefined);
+  const uni = uses.filter((u) => u.project === undefined);
   panel.innerHTML = `
-    <h3>${esc(skill)}</h3>
-    ${uses.length
-      ? `<ul>${uses
-          .map((u, i) => `<li><span class="badge">${esc(u.type)}</span><a data-use="${i}">${esc(u.title)}</a></li>`)
-          .join("")}</ul>`
+    <div class="panel-head">
+      <h3>${esc(skill)}</h3>
+      <button type="button" class="panel-close" aria-label="Close">×</button>
+    </div>
+    ${uses.length ? `<div class="panel-cols">
+        ${projects.length ? `<div><h4>In ${plural(projects.length, "project")}</h4>${list(projects)}</div>` : ""}
+        ${uni.length ? `<div><h4>At university</h4>${list(uni)}</div>` : ""}
+      </div>`
       : `<p class="empty">Learning this through self-study. Projects using it are coming soon.</p>`}`;
   panel.hidden = false;
   panel.classList.remove("fade-in"); void panel.offsetWidth; panel.classList.add("fade-in");
+  panel.querySelector(".panel-close").addEventListener("click", () => {
+    panel.hidden = true;
+    document.querySelectorAll("[data-skill].selected").forEach((c) => c.classList.remove("selected"));
+  });
   panel.querySelectorAll("[data-use]").forEach((a) =>
     a.addEventListener("click", () => {
       const u = uses[Number(a.dataset.use)];
@@ -112,12 +173,14 @@ function showSkill(skill) {
   );
 }
 
-// Any chip anywhere on the page opens the explorer
+// Any skill anywhere on the page opens the explorer
 document.addEventListener("click", (e) => {
-  const chip = e.target.closest(".chip");
+  const chip = e.target.closest("button[data-skill]");
   if (!chip) return;
   showSkill(chip.dataset.skill);
-  if (!chip.closest("#skills")) $("skills").scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+  const panel = $("skill-panel");
+  if (chip.closest("#skills")) panel.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "nearest" });
+  else panel.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "center" });
 });
 
 // =============================================================
@@ -180,7 +243,7 @@ function showRatings() {
   if (count) {
     const average = all.reduce((s, r) => s + r.average * r.count, 0) / count;
     total.innerHTML = `${starsHTML(average, "stars-lg")}<strong>${average.toFixed(1)}</strong>` +
-      `<span>average from ${plural(count, "client review")} across ${plural(all.length, "project")}</span>`;
+      `<span>average from ${plural(count, "review")} across ${plural(all.length, "project")}</span>`;
   }
 }
 

@@ -79,7 +79,10 @@ $("create").addEventListener("submit", async (e) => {
     $("new-link-name").textContent = `${res.clientName} (${name})`;
     $("new-link-url").value = url;
     $("email-new").href = `mailto:?subject=${encodeURIComponent(`Would you review ${name}?`)}&body=${encodeURIComponent(
-      `Hi ${res.clientName},\n\nThank you for working with me on ${name}. If you have a minute, I'd really appreciate a short review. ` +
+      `Hi ${res.clientName},\n\n` +
+      (isClientWork(findProject(res.project) || {})
+        ? `Thank you for working with me on ${name}. If you have a minute, I'd really appreciate a short review. `
+        : `Thanks for trying ${name}, a ${findProject(res.project).kind === "demo" ? "demo site" : "personal project"} I built myself. If you have a minute, I'd really appreciate a short review of what you thought. `) +
       `It will appear on my portfolio:\n\n${url}\n\nThe link is just for you and works once.\n\nThanks,\nSolomon`)}`;
     $("new-link").hidden = false;
     form.clientName.value = "";

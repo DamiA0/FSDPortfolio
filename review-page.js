@@ -32,6 +32,7 @@ function renderPage(p) {
       <p class="eyebrow">Project reviews</p>
       <h1>${esc(p.title)}</h1>
       <p class="lead">${esc(p.summary)}</p>
+      ${projectNoticeHTML(p)}
       <div class="page-actions">${links.join("")}</div>
     </section>
 
@@ -54,7 +55,8 @@ function renderPage(p) {
     </section>
 
     <section class="page-section" aria-labelledby="reviews-heading">
-      <h2 id="reviews-heading">What clients say</h2>
+      <h2 id="reviews-heading">${isClientWork(p) ? "What clients say" : "What people say"}</h2>
+      ${isClientWork(p) ? "" : `<p class="hint">Reviews from people who have tried ${esc(shortTitle(p))}. As it's ${p.kind === "demo" ? "a demo" : "a personal project"}, these aren't from paying clients.</p>`}
       <div id="reviews-list"><p class="empty">Loading reviews…</p></div>
     </section>`;
 
@@ -68,8 +70,10 @@ async function loadReviews(p) {
     const data = await api(`/reviews?project=${encodeURIComponent(p.id)}`);
     if (!data.count) {
       summary.innerHTML = `${starsHTML(0, "stars-lg")}<p class="rating-big-text">No reviews yet</p>
-        <p class="muted">Reviews are added by clients I've worked with, using a personal link.</p>`;
-      list.innerHTML = `<p class="empty">No client reviews yet for ${esc(shortTitle(p))}.</p>`;
+        <p class="muted">${isClientWork(p)
+          ? "Reviews are added by clients I've worked with, using a personal link."
+          : "Reviews are added by people who have tried the site, using a personal link."}</p>`;
+      list.innerHTML = `<p class="empty">No reviews yet for ${esc(shortTitle(p))}.</p>`;
       return;
     }
     summary.innerHTML = `

@@ -36,6 +36,17 @@ function starsHTML(value, size = "") {
 }
 
 const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
+// Demo sites and personal projects say so clearly, so nobody mistakes them for client work
+const KIND_LABELS = { demo: "Demo site", personal: "Personal project" };
+const isClientWork = (p) => !p.kind || p.kind === "client";
+function projectNoticeHTML(p) {
+  if (isClientWork(p)) return "";
+  return `<aside class="project-notice" role="note">
+    <span class="notice-badge">${esc(KIND_LABELS[p.kind] || "Personal project")}</span>
+    <p>${esc(p.note || `${shortTitle(p)} was designed and built by me. It isn't client work.`)}</p>
+  </aside>`;
+}
 const shortTitle = (p) => p.title.split(":")[0];
 const findProject = (id) => PORTFOLIO.projects.find((p) => p.id === id);
 const formatDate = (iso) =>

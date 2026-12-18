@@ -136,6 +136,74 @@ button { font: inherit; }
 .skill-panel li { display: flex; gap: .6rem; align-items: baseline; }
 .badge { font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: .1rem .5rem; border-radius: 6px; background: var(--bg-soft); color: var(--muted); white-space: nowrap; }
 .skill-panel a { cursor: pointer; }
+/* Skills: core stack, legend and groups */
+.core-stack {
+  margin-bottom: 1.25rem;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 10%, var(--bg-card)), var(--bg-card) 65%);
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
+}
+.core-stack:empty { display: none; }
+.core-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; margin-bottom: 1rem; }
+.core-head h3 { margin: 0; font-size: 1.15rem; }
+.core-head p { color: var(--muted); font-size: .9rem; }
+.core-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: .75rem; }
+.core-skill {
+  width: 100%; text-align: left; display: grid; gap: .45rem; padding: .85rem 1rem; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--bg-soft); color: var(--text); cursor: pointer;
+  transition: border-color .15s, transform .15s, box-shadow .15s;
+}
+.core-skill:hover, .core-skill.selected { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.15); }
+.core-name { font-weight: 700; }
+.core-meter { height: 6px; border-radius: 99px; background: color-mix(in srgb, var(--accent) 15%, transparent); overflow: hidden; }
+.core-meter span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 55%, #60a5fa)); }
+.core-count { font-size: .8rem; color: var(--muted); }
+
+.skills-legend { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; align-items: center; margin-bottom: 1rem; color: var(--muted); font-size: .85rem; }
+.legend-item { display: inline-flex; align-items: center; gap: .5rem; }
+.skills-legend .chip { cursor: default; pointer-events: none; font-size: .78rem; }
+
+.skill-group { position: relative; overflow: hidden; transition: transform .2s, border-color .2s, box-shadow .2s; }
+.skill-group::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, var(--accent), transparent 80%); }
+.skill-group:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 50%, var(--border)); box-shadow: 0 12px 28px rgba(0,0,0,.18); }
+.skill-group-head { display: flex; align-items: center; gap: .85rem; margin-bottom: 1.1rem; }
+.skill-group-head h3 { margin: 0; }
+.skill-group-head p { color: var(--muted); font-size: .82rem; }
+.skill-icon {
+  flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+}
+.skill-icon svg { width: 24px; height: 24px; }
+
+.chip { display: inline-flex; align-items: center; gap: .4rem; }
+.chip-count {
+  display: inline-grid; place-items: center; min-width: 1.2rem; height: 1.2rem; padding: 0 .3rem; border-radius: 99px;
+  font-size: .68rem; font-weight: 800; background: var(--accent); color: var(--on-accent);
+}
+.chip.selected .chip-count { background: var(--on-accent); color: var(--accent); }
+.chip-study { background: transparent; border: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent); color: var(--muted); }
+.chip-study:hover { color: var(--accent); }
+.chip-study.selected { border-style: solid; }
+
+/* Skill explorer panel extras */
+.panel-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.panel-head h3 { margin: 0; }
+.panel-close { background: none; border: 0; color: var(--muted); font-size: 1.6rem; line-height: 1; cursor: pointer; }
+.panel-close:hover { color: var(--accent); }
+.panel-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem 2rem; margin-top: .9rem; }
+.skill-panel h4 { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: .5rem; }
+
+/* "Demo site" / "Personal project" notice on review pages */
+.project-notice {
+  display: flex; gap: .75rem; align-items: flex-start; margin-top: 1.25rem; padding: .9rem 1.1rem; max-width: 72ch;
+  border-radius: 12px; background: color-mix(in srgb, #f5b301 9%, var(--bg-card)); border: 1px solid color-mix(in srgb, #f5b301 45%, var(--border));
+}
+.project-notice p { color: var(--text); font-size: .95rem; }
+.notice-badge {
+  flex: none; margin-top: .15rem; padding: .2rem .55rem; border-radius: 6px; background: #f5b301; color: #1f1600;
+  font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; white-space: nowrap;
+}
+@media (max-width: 560px) { .project-notice { flex-direction: column; gap: .5rem; } }
+
 
 /* ========== Projects ========== */
 .filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }

@@ -38,13 +38,15 @@ function showForm(invite) {
   const name = p ? shortTitle(p) : "the project";
   document.title = `Review ${name} | Solomon Adepoju`;
 
+  const client = !p || isClientWork(p);
   root.innerHTML = `
     <section class="page-hero">
       <p class="eyebrow">Leave a review</p>
-      <h1>How was working on ${esc(name)}?</h1>
+      <h1>${client ? `How was working on ${esc(name)}?` : `What did you think of ${esc(name)}?`}</h1>
       <p class="lead">Thanks for taking a moment. Your review will appear on the
         ${p ? `<a href="review.html?p=${encodeURIComponent(p.id)}" target="_blank" rel="noopener">${esc(name)} reviews page</a>` : "portfolio"}
         straight away, with the name you give below.</p>
+      ${p ? projectNoticeHTML(p) : ""}
     </section>
 
     <form id="review-form" class="card review-form" novalidate>
@@ -65,13 +67,15 @@ function showForm(invite) {
 
       <label class="field">
         <span>Your role or business <span class="muted">(optional)</span></span>
-        <input type="text" name="role" maxlength="80" placeholder="e.g. Owner, Your Business Name" autocomplete="organization-title">
+        <input type="text" name="role" maxlength="80" placeholder="${client ? "e.g. Owner, Your Business Name" : "e.g. Web developer, or Student"}" autocomplete="organization-title">
       </label>
 
       <label class="field">
         <span>Your review <span class="req">(required)</span></span>
         <textarea name="text" rows="6" minlength="${TEXT_MIN}" maxlength="${TEXT_MAX}" required
-          placeholder="What did you need, how did the project go, and how has the site worked for you?"></textarea>
+          placeholder="${client
+            ? "What did you need, how did the project go, and how has the site worked for you?"
+            : "What did you try, what worked well, and what could be better?"}"></textarea>
         <span class="counter muted" id="counter">0 / ${TEXT_MAX}</span>
       </label>
 
