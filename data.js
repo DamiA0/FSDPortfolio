@@ -10,12 +10,13 @@
 const PORTFOLIO = {
   name: "Solomon Adepoju",
   shortName: "Solomon",
-  roles: ["Full-Stack Developer", "React & TypeScript Developer", "Python & JavaScript Developer", "AI-Powered App Builder", "Business-Minded Problem Solver"],
+  roles: ["Full-Stack Developer", "Websites for small businesses", "Booking systems & online shops", "AI-powered web apps"],
+  eyebrow: "Freelance full-stack developer · Milton Keynes, UK",
   location: "Milton Keynes, UK · Open to relocation",
   intro:
-    "I build web applications end to end, from the interface people use to the data and services behind it. " +
-    "Recently that's meant a booking system for a hair studio and an AI visual search app, both live on my own domain. " +
-    "My Business Technology degree taught me to start from the business problem, then pick the right technology to solve it.",
+    "I design and build websites and web apps for small businesses: booking systems, online shops and custom tools " +
+    "that work on any phone. I handle everything from the first idea to a live site on your own domain.",
+  jobsNote: "Also open to full-time junior developer roles.",
 
   email: "sadepoju0@outlook.com",
   github: "https://github.com/DamiA0",
@@ -31,16 +32,23 @@ const PORTFOLIO = {
 
   // Quick facts shown as counters under the intro
   stats: [
-    { value: 3, label: "Years studying business & technology" },
-    { value: 22, label: "University modules completed" },
-    { value: 4, label: "Live projects deployed" },
+    { value: 4, label: "Live sites built and running" },
+    { value: 31, label: "Technologies used in real projects" },
+    { value: 3, label: "Years of business & tech degree (BSc)" },
+  ],
+
+  // Screenshots shown on a laptop and phone at the top of the page (they rotate every few seconds)
+  showcase: [
+    { project: "dripgalore", laptop: "screenshots/dripgalore/home.jpg", phone: "screenshots/dripgalore/mobile-shop.jpg" },
+    { project: "bookthelook", laptop: "screenshots/bookthelook/home.webp", phone: "screenshots/bookthelook/mobile-calendar.webp" },
+    { project: "matchthefit", laptop: "screenshots/matchthefit/upload.jpg" },
   ],
 
   about: [
     "I'm a self-taught full-stack developer based in Milton Keynes. Since graduating, I've been building real, deployed " +
       "projects and learning the whole journey: planning, building the front end and back end, handling data, and putting " +
       "it live on my own domain.",
-    "My latest project, Book the Look, is a full booking system for a hair studio: customer accounts, an owner dashboard, " +
+    "My latest project, Book the Look, is a demo booking system for a hair studio: customer accounts, an owner dashboard, " +
       "email reminders and an AI help assistant, with the database itself guaranteeing that no time slot can be double-booked. " +
       "I built it in phases, testing as I went, and it runs on Cloudflare Workers with automatic checks on every push.",
     "My degree combined technology with business: web application development, SQL, cloud computing with AWS, systems " +

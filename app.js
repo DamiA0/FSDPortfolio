@@ -31,7 +31,9 @@ function toast(msg) {
 // =============================================================
 //  HERO: name, typing effect, links, counters
 // =============================================================
-$("hero-location").textContent = P.location;
+// Each part of the eyebrow stays on one line, so a phone breaks it between parts, not mid-place-name
+$("hero-location").innerHTML = (P.eyebrow || P.location).split("·").map((s) => `<span class="nowrap">${esc(s.trim())}</span>`).join(" · ");
+$("jobs-note").textContent = P.jobsNote || "";
 $("hero-name").textContent = P.name;
 $("hero-intro").textContent = P.intro;
 $("role-static").textContent = P.roles[0];
@@ -400,7 +402,7 @@ function goToModule(i) {
 //  CONTACT
 // =============================================================
 const contact = [
-  link(`mailto:${P.email}`, "Email me", "btn"),
+  link(`mailto:${P.email}?subject=${encodeURIComponent("Project enquiry")}`, "Start a project", "btn"),
   `<button type="button" class="btn btn-outline" id="copy-email">Copy email</button>`,
 ];
 if (P.linkedin) contact.push(link(P.linkedin, "LinkedIn", "btn btn-outline", LINKEDIN_ICON));
@@ -413,63 +415,52 @@ $("copy-email").addEventListener("click", async () => {
 $("year").textContent = new Date().getFullYear();
 
 // =============================================================
-//  MINI TERMINAL
+//  SHOWCASE: live sites on a laptop and phone, rotating
 // =============================================================
-const out = $("term-out");
-const scrollTo = (id) => $(id).scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
-function print(html) { out.insertAdjacentHTML("beforeend", html + "\n"); out.scrollTop = out.scrollHeight; }
-
-const commands = {
-  help: () => print(
-    "Available commands:\n" +
-    "  about      who I am\n  skills     what I work with\n  projects   things I've built\n" +
-    "  open N     open project N's live site\n" +
-    "  education  my degree\n  contact    get in touch\n  github     open my GitHub\n" +
-    "  cv         download my CV\n  theme      switch light/dark\n  clear      clear the screen"),
-  about: () => { print(esc(P.about[0])); scrollTo("about"); },
-  skills: () => { print(P.skills.map((s) => `${esc(s.group)}: ${s.items.map(esc).join(", ")}`).join("\n")); scrollTo("skills"); },
-  projects: () => {
-    print(P.projects.map((p, i) => `[${i + 1}] ${esc(p.title)}`).join("\n") +
-      `\n<span class="muted">Type "open 1" to visit a live site.</span>`);
-    scrollTo("projects");
-  },
-  open: (arg) => {
-    const p = P.projects[Number(arg) - 1];
-    if (!p) return print(`Usage: open N, where N is 1 to ${P.projects.length}. Type "projects" to see the list.`);
-    if (!p.live) return print(`${esc(p.title)} has no live site yet.`);
-    print(`Opening ${esc(p.title)}…`);
-    window.open(p.live, "_blank", "noopener");
-  },
-  education: () => { print(`${esc(E.degree)}\n${esc(E.school)}, ${esc(E.dates)}`); scrollTo("education"); },
-  contact: () => { print(`Email: ${esc(P.email)}`); scrollTo("contact"); },
-  github: () => { print("Opening GitHub…"); window.open(P.github, "_blank", "noopener"); },
-  cv: () => {
-    if (P.cv) { print("Opening CV…"); window.open(P.cv, "_blank"); }
-    else print('<span class="muted">CV coming soon. Type "contact" to reach me.</span>');
-  },
-  theme: () => { toggleTheme(); print(`Theme: ${document.documentElement.dataset.theme}`); },
-  clear: () => (out.innerHTML = ""),
-  sudo: () => print("Nice try 😄 You'll need to hire me first."),
-};
-
-print(`<span class="muted">Welcome! Type <span class="cmd">help</span> to explore.</span>`);
-const history = [];
-let hIndex = 0;
-$("term-form").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const input = $("term-in");
-  const raw = input.value.trim();
-  input.value = "";
-  if (!raw) return;
-  history.push(raw); hIndex = history.length;
-  print(`<span class="cmd">&gt; ${esc(raw)}</span>`);
-  const [cmd, arg] = raw.toLowerCase().split(/\s+/);
-  (commands[cmd] || (() => print(`Command not found: ${esc(cmd)}. Type "help".`)))(arg);
-});
-$("term-in").addEventListener("keydown", (e) => {
-  if (e.key === "ArrowUp" && hIndex > 0) { hIndex--; e.target.value = history[hIndex]; e.preventDefault(); }
-  if (e.key === "ArrowDown") { hIndex = Math.min(hIndex + 1, history.length); e.target.value = history[hIndex] || ""; }
-});
+(function showcase() {
+  const items = (P.showcase || [])
+    .map((s) => ({ ...s, p: P.projects.find((p) => p.id === s.project) }))
+    .filter((s) => s.p && s.p.live);
+  if (!items.length) return;
+  const KIND = { demo: "Demo site", personal: "Personal project", client: "Client site" };
+  const name = (p) => p.title.split(":")[0];
+  const img = (src, alt, i, w, h) =>
+    `<img src="${esc(src)}" alt="${esc(alt)}" width="${w}" height="${h}" ${i ? 'loading="lazy"' : ""} decoding="async">`;
+  const box = $("showcase");
+  box.innerHTML = `
+    <div class="device-stage">${items.map((s, i) => `
+      <a class="slide${i ? "" : " active"}" href="${esc(s.p.live)}" target="_blank" rel="noopener" tabindex="${i ? -1 : 0}"
+         aria-label="Open ${esc(name(s.p))} (live site)">
+        <div class="laptop${s.phone ? "" : " solo"}"><div class="laptop-screen">${img(s.laptop, `${name(s.p)} on a laptop`, i, 1280, 800)}</div><div class="laptop-base"></div></div>
+        ${s.phone ? `<div class="phone">${img(s.phone, `${name(s.p)} on a phone`, i, 390, 844)}</div>` : ""}
+      </a>`).join("")}
+    </div>
+    <div class="showcase-bar">
+      <p class="showcase-caption" aria-live="polite"></p>
+      <div class="showcase-dots">${items.map((s, i) =>
+        `<button type="button" aria-label="Show ${esc(name(s.p))}" aria-pressed="${!i}"></button>`).join("")}</div>
+    </div>`;
+  const slides = box.querySelectorAll(".slide"), dots = box.querySelectorAll(".showcase-dots button");
+  let current = 0, timer = null;
+  function show(i) {
+    current = i;
+    slides.forEach((el, n) => { el.classList.toggle("active", n === i); el.tabIndex = n === i ? 0 : -1; });
+    dots.forEach((d, n) => d.setAttribute("aria-pressed", n === i));
+    const p = items[i].p;
+    box.querySelector(".showcase-caption").innerHTML =
+      `<span class="badge">${esc(KIND[p.kind] || "Live site")}</span>` +
+      `<a href="${esc(p.live)}" target="_blank" rel="noopener">${esc(name(p))} ↗</a>`;
+  }
+  const stop = () => clearInterval(timer);
+  const start = () => { stop(); if (!reducedMotion && items.length > 1) timer = setInterval(() => show((current + 1) % items.length), 5000); };
+  dots.forEach((d, n) => d.addEventListener("click", () => { show(n); start(); }));
+  box.addEventListener("mouseenter", stop);
+  box.addEventListener("mouseleave", start);
+  box.addEventListener("focusin", stop);
+  box.addEventListener("focusout", start);
+  show(0);
+  start();
+})();
 
 // =============================================================
 //  MENU, SCROLL EFFECTS (the theme toggle is in shared.js)
