@@ -85,6 +85,11 @@ button { font: inherit; }
 .hero { padding: 5rem 0 4rem; display: grid; grid-template-columns: 1.15fr .85fr; gap: 3rem; align-items: center; }
 .eyebrow { color: var(--accent); font-weight: 600; letter-spacing: .03em; margin-bottom: .75rem; }
 .hero h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.1; }
+.hero-head { display: flex; align-items: center; gap: 1.25rem; }
+.hero-head h1 { flex: 1; min-width: 0; }
+.avatar.hero-avatar { flex: none; width: 120px; height: 120px; margin: 0; box-shadow: 0 10px 30px color-mix(in srgb, var(--accent) 25%, transparent); }
+.hero-avatar span { font-size: 2.3rem; }
+@media (max-width: 480px) { .avatar.hero-avatar { width: 88px; height: 88px; padding: 3px; } .hero-avatar span { font-size: 1.7rem; } }
 .typed-line { font-size: clamp(1.3rem, 3.2vw, 1.9rem); font-weight: 700; margin: .5rem 0 1.25rem; min-height: 1.5em; color: var(--muted); }
 .caret { color: var(--accent); animation: blink 1s steps(1) infinite; margin-left: 2px; }
 @keyframes blink { 50% { opacity: 0; } }

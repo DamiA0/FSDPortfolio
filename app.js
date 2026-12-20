@@ -79,8 +79,16 @@ if (!reducedMotion) setTimeout(runCounters, 400);
 $("about-text").innerHTML = P.about.map((p) => `<p>${esc(p)}</p>`).join("");
 
 // Profile card: photo (or initials until a photo is added), headline facts and links
-(function profileCard() {
+// Avatar: your photo if data.js has one, otherwise your initials
+function avatarHTML() {
   const initials = P.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
+  return P.photo
+    ? `<img src="${esc(P.photo)}" alt="Photo of ${esc(P.name)}" width="112" height="112">`
+    : `<span aria-hidden="true">${esc(initials)}</span>`;
+}
+$("hero-avatar").innerHTML = avatarHTML();
+
+(function profileCard() {
   const E = P.education;
   const facts = [
     ["📍", P.location.split("·")[0].trim()],
@@ -92,9 +100,7 @@ $("about-text").innerHTML = P.about.map((p) => `<p>${esc(p)}</p>`).join("");
   if (P.linkedin) links.push(link(P.linkedin, "LinkedIn", "btn btn-small btn-outline"));
   if (P.email) links.push(link(`mailto:${P.email}`, "Email me", "btn btn-small"));
   $("profile-card").innerHTML = `
-    <div class="avatar">${P.photo
-      ? `<img src="${esc(P.photo)}" alt="Photo of ${esc(P.name)}" width="112" height="112">`
-      : `<span aria-hidden="true">${esc(initials)}</span>`}</div>
+    <div class="avatar">${avatarHTML()}</div>
     <h3 class="profile-name">${esc(P.name)}</h3>
     <p class="profile-role">${esc(P.roles[0])}</p>
     ${P.availability ? `<p class="availability"><span class="dot" aria-hidden="true"></span>${esc(P.availability)}</p>` : ""}
