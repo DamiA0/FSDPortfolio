@@ -22,6 +22,10 @@ const PORTFOLIO = {
   linkedin: "", // e.g. "https://www.linkedin.com/in/your-name"
   cv: "",       // put your CV in the folder as "cv.pdf" and write "cv.pdf" here
 
+  // Profile card in the About section
+  photo: "",    // add a square photo e.g. "photo.webp" (your initials show until then)
+  availability: "Open to junior full-stack roles",
+
   // Where client reviews are stored (the Cloudflare Worker in reviews-api/)
   reviewsApi: "https://reviews-api.fsdportfolio.com",
 

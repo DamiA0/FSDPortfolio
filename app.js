@@ -78,6 +78,30 @@ if (!reducedMotion) setTimeout(runCounters, 400);
 // =============================================================
 $("about-text").innerHTML = P.about.map((p) => `<p>${esc(p)}</p>`).join("");
 
+// Profile card: photo (or initials until a photo is added), headline facts and links
+(function profileCard() {
+  const initials = P.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
+  const E = P.education;
+  const facts = [
+    ["📍", P.location.split("·")[0].trim()],
+    E && ["🎓", `${E.degree}, ${E.school.replace("Manchester Metropolitan University", "Man Met")}`],
+    ["🚀", `${plural(P.projects.filter((p) => p.live).length, "live project")} deployed`],
+  ].filter(Boolean);
+  const links = [];
+  if (P.github) links.push(link(P.github, "GitHub", "btn btn-small btn-outline"));
+  if (P.linkedin) links.push(link(P.linkedin, "LinkedIn", "btn btn-small btn-outline"));
+  if (P.email) links.push(link(`mailto:${P.email}`, "Email me", "btn btn-small"));
+  $("profile-card").innerHTML = `
+    <div class="avatar">${P.photo
+      ? `<img src="${esc(P.photo)}" alt="Photo of ${esc(P.name)}" width="112" height="112">`
+      : `<span aria-hidden="true">${esc(initials)}</span>`}</div>
+    <h3 class="profile-name">${esc(P.name)}</h3>
+    <p class="profile-role">${esc(P.roles[0])}</p>
+    ${P.availability ? `<p class="availability"><span class="dot" aria-hidden="true"></span>${esc(P.availability)}</p>` : ""}
+    <ul class="profile-facts">${facts.map(([icon, text]) => `<li><span aria-hidden="true">${icon}</span>${esc(text)}</li>`).join("")}</ul>
+    <div class="profile-links">${links.join("")}</div>`;
+})();
+
 // Build an index: skill name -> everywhere it appears
 const skillIndex = {};
 const addUse = (skill, use) => (skillIndex[skill] = skillIndex[skill] || []).push(use);
@@ -125,16 +149,21 @@ $("core-stack").innerHTML = core.length ? `
   }).join("")}</ul>` : "";
 
 $("skills-grid").innerHTML = P.skills
-  .map((g) => {
+  .map((g, gi) => {
     const fromUni = g.items.filter((s) => !projectCount(s)).length;
     return `
-      <div class="card skill-group">
-        <div class="skill-group-head">
-          <span class="skill-icon">${iconSVG(g.icon)}</span>
-          <div><h3>${esc(g.group)}</h3>
-            <p>${plural(g.items.length, "skill")}${fromUni ? ` · ${fromUni} from university` : " · all used in projects"}</p></div>
-        </div>
-        <ul class="chips">${g.items.map(skillChip).join("")}</ul>
+      <div class="card skill-group collapsible">
+        <h3 class="skill-group-head">
+          <button type="button" class="collapse-toggle" aria-expanded="false" aria-controls="skills-${gi}">
+            <span class="skill-icon">${iconSVG(g.icon)}</span>
+            <span class="skill-group-text"><span class="skill-group-name">${esc(g.group)}</span>
+              <span class="skill-group-meta">${plural(g.items.length, "skill")}${fromUni ? ` · ${fromUni} from university` : " · all used in projects"}</span></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="collapse" id="skills-${gi}" inert><div>
+          <ul class="chips">${g.items.map(skillChip).join("")}</ul>
+        </div></div>
       </div>`;
   })
   .join("");
@@ -197,22 +226,26 @@ function renderProjects(filter = "All") {
         if (p.code) links.push(link(p.code, "Source code", "btn btn-small btn-outline"));
         if (p.id) links.push(link(`review.html?p=${encodeURIComponent(p.id)}`, "Reviews & screenshots", "btn btn-small btn-outline"));
         return `
-          <article class="card project fade-in" id="project-${i}">
-            <div class="project-top"><h3>${esc(p.title)}</h3><span class="year">${esc(p.year || "")}</span></div>
+          <article class="card project collapsible fade-in" id="project-${i}">
+            <h3 class="project-head">
+              <button type="button" class="collapse-toggle" aria-expanded="false" aria-controls="more-${i}">
+                <span class="project-title">${esc(p.title)}</span>
+                <span class="year">${esc(p.year || "")}</span>
+                <span class="toggle-label">Details</span><span class="chevron" aria-hidden="true"></span>
+              </button>
+            </h3>
             ${p.id ? `<a class="rating" href="review.html?p=${encodeURIComponent(p.id)}" data-rating="${esc(p.id)}" hidden></a>` : ""}
             <p class="summary">${esc(p.summary)}</p>
-            <h4>The problem</h4>
-            <p>${esc(p.problem)}</p>
-            <div class="more" id="more-${i}" hidden>
+            <div class="collapse" id="more-${i}" inert><div>
+              <h4>The problem</h4>
+              <p>${esc(p.problem)}</p>
               <h4>What I built</h4>
               <ul class="points">${p.built.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
               ${p.learned ? `<h4>What I learned</h4><p>${esc(p.learned)}</p>` : ""}
-            </div>
-            ${chips(p.stack)}
-            <div class="project-links">
-              ${links.join("")}
-              <button type="button" class="toggle-more" aria-expanded="false" aria-controls="more-${i}">Read the case study ▾</button>
-            </div>
+              <h4>Built with</h4>
+              ${chips(p.stack)}
+            </div></div>
+            ${links.length ? `<div class="project-links">${links.join("")}</div>` : ""}
           </article>`;
       }).join("")
     : `<p class="empty">No projects with that technology yet.</p>`;
@@ -277,22 +310,24 @@ $("filters").addEventListener("click", (e) => {
   document.querySelectorAll(".filter").forEach((f) => f.setAttribute("aria-pressed", f === b));
   renderProjects(b.dataset.filter);
 });
-$("projects-list").addEventListener("click", (e) => {
-  const b = e.target.closest(".toggle-more");
-  if (!b) return;
-  const more = $(b.getAttribute("aria-controls"));
-  const open = more.hidden;
-  more.hidden = !open;
-  b.setAttribute("aria-expanded", open);
-  b.textContent = open ? "Show less ▴" : "Read the case study ▾";
+// Dropdowns: skill groups and project cards open and close from their header
+function setOpen(btn, open) {
+  btn.setAttribute("aria-expanded", open);
+  btn.closest(".collapsible").classList.toggle("open", open);
+  $(btn.getAttribute("aria-controls")).inert = !open;
+  const label = btn.querySelector(".toggle-label");
+  if (label) label.textContent = open ? "Hide" : "Details";
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest(".collapse-toggle");
+  if (b) setOpen(b, b.getAttribute("aria-expanded") === "false");
 });
 renderProjects();
 
 function goToProject(i) {
   document.querySelector('.filter[data-filter="All"]').click();
   const card = $(`project-${i}`);
-  const btn = card.querySelector(".toggle-more");
-  if (btn.getAttribute("aria-expanded") === "false") btn.click();
+  setOpen(card.querySelector(".collapse-toggle"), true);
   card.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "center" });
   card.classList.add("highlight");
   setTimeout(() => card.classList.remove("highlight"), 2000);

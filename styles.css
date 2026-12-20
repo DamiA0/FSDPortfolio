@@ -124,6 +124,34 @@ button { font: inherit; }
 .prose p { max-width: 70ch; margin-bottom: 1rem; color: var(--muted); }
 .hint { color: var(--muted); margin-bottom: 1.25rem; font-size: .95rem; }
 
+/* ========== About: profile card ========== */
+.about-layout { display: grid; grid-template-columns: 300px 1fr; gap: 2.5rem; align-items: start; }
+.profile-card {
+  position: relative; overflow: hidden; text-align: center; padding: 2rem 1.5rem 1.5rem;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 12%, var(--bg-card)), var(--bg-card) 45%);
+}
+.avatar {
+  width: 112px; height: 112px; margin: 0 auto 1rem; border-radius: 50%; padding: 4px;
+  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 45%, #60a5fa));
+}
+.avatar img, .avatar span {
+  width: 100%; height: 100%; border-radius: 50%; display: grid; place-items: center; object-fit: cover;
+  background: var(--bg-card); border: 3px solid var(--bg-card);
+}
+.avatar span { font-size: 2.2rem; font-weight: 800; color: var(--accent); letter-spacing: .02em; }
+.card h3.profile-name { font-size: 1.3rem; margin: 0; }
+.profile-role { color: var(--accent); font-weight: 600; margin: .15rem 0 .85rem; }
+.availability {
+  display: inline-flex; align-items: center; gap: .5rem; padding: .3rem .8rem; border-radius: 999px; font-size: .82rem; font-weight: 600;
+  color: #16a34a; background: color-mix(in srgb, #22c55e 12%, transparent); border: 1px solid color-mix(in srgb, #22c55e 35%, transparent);
+}
+.availability .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 0 #22c55e80; animation: pulse 2s infinite; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 7px #22c55e00; } 100% { box-shadow: 0 0 0 0 #22c55e00; } }
+.profile-facts { list-style: none; text-align: left; display: grid; gap: .55rem; margin: 1.25rem 0; padding-top: 1.25rem; border-top: 1px solid var(--border); font-size: .9rem; color: var(--muted); }
+.profile-facts li { display: flex; gap: .6rem; }
+.profile-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+@media (max-width: 860px) { .about-layout { grid-template-columns: 1fr; gap: 1.75rem; } .profile-card { max-width: 420px; width: 100%; margin-inline: auto; } }
+
 .grid { display: grid; gap: 1.25rem; }
 .grid-3 { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
 .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; }
@@ -165,9 +193,30 @@ button { font: inherit; }
 .skill-group { position: relative; overflow: hidden; transition: transform .2s, border-color .2s, box-shadow .2s; }
 .skill-group::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, var(--accent), transparent 80%); }
 .skill-group:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 50%, var(--border)); box-shadow: 0 12px 28px rgba(0,0,0,.18); }
-.skill-group-head { display: flex; align-items: center; gap: .85rem; margin-bottom: 1.1rem; }
-.skill-group-head h3 { margin: 0; }
-.skill-group-head p { color: var(--muted); font-size: .82rem; }
+.skills-grid { align-items: start; }
+.skill-group { padding: 1.1rem 1.25rem; }
+.card h3.skill-group-head { margin: 0; }
+.skill-group-head .collapse-toggle { gap: .85rem; }
+.skill-group-text { display: grid; flex: 1; gap: .1rem; }
+.skill-group-name { font-size: 1.1rem; font-weight: 700; }
+.skill-group-meta { color: var(--muted); font-size: .82rem; font-weight: 400; }
+.skill-group .chips { padding-top: 1.1rem; }
+
+/* ========== Dropdowns (skill groups, project cards) ========== */
+.collapse-toggle {
+  display: flex; align-items: center; width: 100%; padding: 0; border: 0; background: none;
+  color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+.chevron {
+  flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+  border: 1px solid var(--border); color: var(--muted); transition: transform .25s, color .2s, border-color .2s;
+}
+.chevron::before { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+.collapse-toggle:hover .chevron, .open .chevron { color: var(--accent); border-color: var(--accent); }
+.open .chevron { transform: rotate(180deg); }
+.collapse { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+.collapse > div { overflow: hidden; min-height: 0; }
+.open > .collapse { grid-template-rows: 1fr; }
 .skill-icon {
   flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; color: var(--accent);
   background: color-mix(in srgb, var(--accent) 14%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
@@ -217,17 +266,17 @@ button { font: inherit; }
 .project { transition: transform .2s, border-color .2s, box-shadow .2s; }
 .project:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 12px 30px rgba(0,0,0,.2); }
 .project.highlight { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); }
-.project-top { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; flex-wrap: wrap; }
-.project h3 { font-size: 1.35rem; margin-bottom: .3rem; }
-.project .year { color: var(--muted); font-size: .9rem; }
-.project .summary { color: var(--muted); margin-bottom: .75rem; }
+.card h3.project-head { margin-bottom: .4rem; }
+.project-head .collapse-toggle { gap: .75rem; flex-wrap: wrap; }
+.project-title { font-size: 1.35rem; font-weight: 700; margin-right: auto; }
+.project .year { color: var(--muted); font-size: .9rem; font-weight: 400; }
+.toggle-label { color: var(--accent); font-size: .9rem; font-weight: 600; }
+.project .summary { color: var(--muted); }
 .project h4 { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); margin: 1rem 0 .4rem; }
 .project ul.points { padding-left: 1.2rem; color: var(--muted); }
 .project ul.points li { margin-bottom: .35rem; }
-.project .chips { margin-top: 1.1rem; }
+.project .chips { margin-top: .2rem; }
 .project-links { display: flex; gap: .75rem; margin-top: 1.25rem; flex-wrap: wrap; align-items: center; }
-.toggle-more { background: none; border: 0; color: var(--accent); cursor: pointer; font-weight: 600; padding: 0; }
-.more[hidden] { display: none; }
 .empty { color: var(--muted); }
 .show-all { margin-top: .75rem; background: none; border: 0; color: var(--accent); font-weight: 600; cursor: pointer; padding: 0; }
 
