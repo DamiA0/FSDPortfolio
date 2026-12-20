@@ -24,7 +24,7 @@ if (!project) {
 function renderPage(p) {
   const links = [];
   if (p.live) links.push(`<a class="btn" href="${esc(p.live)}" target="_blank" rel="noopener">Visit the live site ↗</a>`);
-  if (p.code) links.push(`<a class="btn btn-outline" href="${esc(p.code)}" target="_blank" rel="noopener">Source code</a>`);
+  if (p.code) links.push(`<a class="btn btn-outline" href="${esc(p.code)}" target="_blank" rel="noopener">${GITHUB_ICON}Source code</a>`);
   const shots = p.screenshots || [];
 
   root.innerHTML = `

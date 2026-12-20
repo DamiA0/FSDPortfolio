@@ -246,7 +246,7 @@ function renderProjects(filter = "All") {
     ? list.map(({ p, i }) => {
         const links = [];
         if (p.live) links.push(link(p.live, "Live demo ↗", "btn btn-small"));
-        if (p.code) links.push(link(p.code, "Source code", "btn btn-small btn-outline"));
+        if (p.code) links.push(`<a href="${esc(p.code)}" class="btn btn-small btn-outline" target="_blank" rel="noopener">${GITHUB_ICON}Source code</a>`);
         if (p.id) links.push(link(`review.html?p=${encodeURIComponent(p.id)}`, "Reviews & screenshots", "btn btn-small btn-outline"));
         return `
           <article class="card project collapsible fade-in" id="project-${i}">
