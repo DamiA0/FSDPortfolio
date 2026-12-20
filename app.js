@@ -11,8 +11,8 @@ document.documentElement.classList.add("js");
 
 // esc, starsHTML, api, shortTitle and the theme toggle come from shared.js
 
-const link = (href, text, cls = "") =>
-  `<a href="${esc(href)}" class="${cls}" ${href.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>${esc(text)}</a>`;
+const link = (href, text, cls = "", icon = "") =>
+  `<a href="${esc(href)}" class="${cls}" ${href.startsWith("http") ? 'target="_blank" rel="noopener"' : ""}>${icon}${esc(text)}</a>`;
 
 // Skill chips are buttons: clicking one opens the skill explorer
 const chips = (items) =>
@@ -51,7 +51,7 @@ $("role-static").textContent = P.roles[0];
 })();
 
 const socials = [];
-if (P.github) socials.push(link(P.github, "GitHub"));
+if (P.github) socials.push(link(P.github, "GitHub", "", GITHUB_ICON));
 if (P.linkedin) socials.push(link(P.linkedin, "LinkedIn"));
 if (P.cv) socials.push(link(P.cv, "Download CV"));
 $("hero-links").innerHTML = socials.join("");
@@ -113,7 +113,7 @@ viewer.addEventListener("click", (e) => {
     ["🚀", `${plural(P.projects.filter((p) => p.live).length, "live project")} deployed`],
   ].filter(Boolean);
   const links = [];
-  if (P.github) links.push(link(P.github, "GitHub", "btn btn-small btn-outline"));
+  if (P.github) links.push(link(P.github, "GitHub", "btn btn-small btn-outline", GITHUB_ICON));
   if (P.linkedin) links.push(link(P.linkedin, "LinkedIn", "btn btn-small btn-outline"));
   if (P.email) links.push(link(`mailto:${P.email}`, "Email me", "btn btn-small"));
   $("profile-card").innerHTML = `
@@ -404,7 +404,7 @@ const contact = [
   `<button type="button" class="btn btn-outline" id="copy-email">Copy email</button>`,
 ];
 if (P.linkedin) contact.push(link(P.linkedin, "LinkedIn", "btn btn-outline"));
-if (P.github) contact.push(link(P.github, "GitHub", "btn btn-outline"));
+if (P.github) contact.push(link(P.github, "GitHub", "btn btn-outline", GITHUB_ICON));
 $("contact-links").innerHTML = contact.join("");
 $("copy-email").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(P.email); toast("Email copied ✓"); }
