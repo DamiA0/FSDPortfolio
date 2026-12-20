@@ -52,7 +52,7 @@ $("role-static").textContent = P.roles[0];
 
 const socials = [];
 if (P.github) socials.push(link(P.github, "GitHub", "", GITHUB_ICON));
-if (P.linkedin) socials.push(link(P.linkedin, "LinkedIn"));
+if (P.linkedin) socials.push(link(P.linkedin, "LinkedIn", "", LINKEDIN_ICON));
 if (P.cv) socials.push(link(P.cv, "Download CV"));
 $("hero-links").innerHTML = socials.join("");
 
@@ -114,7 +114,7 @@ viewer.addEventListener("click", (e) => {
   ].filter(Boolean);
   const links = [];
   if (P.github) links.push(link(P.github, "GitHub", "btn btn-small btn-outline", GITHUB_ICON));
-  if (P.linkedin) links.push(link(P.linkedin, "LinkedIn", "btn btn-small btn-outline"));
+  if (P.linkedin) links.push(link(P.linkedin, "LinkedIn", "btn btn-small btn-outline", LINKEDIN_ICON));
   if (P.email) links.push(link(`mailto:${P.email}`, "Email me", "btn btn-small"));
   $("profile-card").innerHTML = `
     <button type="button" class="avatar" aria-label="View profile photo">${avatarHTML()}</button>
@@ -403,7 +403,7 @@ const contact = [
   link(`mailto:${P.email}`, "Email me", "btn"),
   `<button type="button" class="btn btn-outline" id="copy-email">Copy email</button>`,
 ];
-if (P.linkedin) contact.push(link(P.linkedin, "LinkedIn", "btn btn-outline"));
+if (P.linkedin) contact.push(link(P.linkedin, "LinkedIn", "btn btn-outline", LINKEDIN_ICON));
 if (P.github) contact.push(link(P.github, "GitHub", "btn btn-outline", GITHUB_ICON));
 $("contact-links").innerHTML = contact.join("");
 $("copy-email").addEventListener("click", async () => {
