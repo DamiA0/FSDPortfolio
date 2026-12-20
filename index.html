@@ -59,8 +59,8 @@
       <div class="hero-text">
         <p class="eyebrow" id="hero-location"></p>
         <div class="hero-head">
+          <button type="button" class="avatar hero-avatar" id="hero-avatar" aria-label="View profile photo"></button>
           <h1>Hi, I'm <span class="accent" id="hero-name"></span>.</h1>
-          <div class="avatar hero-avatar" id="hero-avatar"></div>
         </div>
         <p class="typed-line">
           <span class="sr-only" id="role-static"></span>
@@ -144,6 +144,11 @@
     To install: tap <strong>Share</strong> then <strong>Add to Home Screen</strong>.
     <button id="ios-hint-close" aria-label="Close">×</button>
   </div>
+
+  <dialog id="photo-viewer" class="photo-viewer" aria-label="Profile photo">
+    <button type="button" class="viewer-close" aria-label="Close">×</button>
+    <div id="photo-viewer-body"></div>
+  </dialog>
 
   <script src="/data.js"></script>
   <script src="/shared.js"></script>

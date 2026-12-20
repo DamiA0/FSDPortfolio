@@ -88,6 +88,23 @@ function avatarHTML() {
 }
 $("hero-avatar").innerHTML = avatarHTML();
 
+// Tapping an avatar opens it full size
+const viewer = $("photo-viewer");
+function openPhoto() {
+  $("photo-viewer-body").innerHTML = `
+    <div class="viewer-photo">${P.photo
+      ? `<img src="${esc(P.photo)}" alt="Photo of ${esc(P.name)}">`
+      : `<span aria-hidden="true">${esc(P.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join(""))}</span>`}</div>
+    <p class="viewer-name">${esc(P.name)}</p>
+    <p class="viewer-role">${esc(P.roles[0])} · ${esc(P.location.split("·")[0].trim())}</p>`;
+  viewer.showModal();
+}
+document.addEventListener("click", (e) => { if (e.target.closest("button.avatar")) openPhoto(); });
+viewer.addEventListener("click", (e) => {
+  // close on the × or a click outside the photo
+  if (e.target === viewer || e.target.closest(".viewer-close")) viewer.close();
+});
+
 (function profileCard() {
   const E = P.education;
   const facts = [
@@ -100,7 +117,7 @@ $("hero-avatar").innerHTML = avatarHTML();
   if (P.linkedin) links.push(link(P.linkedin, "LinkedIn", "btn btn-small btn-outline"));
   if (P.email) links.push(link(`mailto:${P.email}`, "Email me", "btn btn-small"));
   $("profile-card").innerHTML = `
-    <div class="avatar">${avatarHTML()}</div>
+    <button type="button" class="avatar" aria-label="View profile photo">${avatarHTML()}</button>
     <h3 class="profile-name">${esc(P.name)}</h3>
     <p class="profile-role">${esc(P.roles[0])}</p>
     ${P.availability ? `<p class="availability"><span class="dot" aria-hidden="true"></span>${esc(P.availability)}</p>` : ""}
