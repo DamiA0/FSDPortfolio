@@ -32,13 +32,14 @@ const PORTFOLIO = {
 
   // Quick facts shown as counters under the intro
   stats: [
-    { value: 4, label: "Live sites built and running" },
-    { value: 31, label: "Technologies used in real projects" },
+    { value: 5, label: "Live sites built and running" },
+    { value: 36, label: "Technologies used in real projects" },
     { value: 3, label: "Years of business & tech degree (BSc)" },
   ],
 
   // Screenshots shown on a laptop and phone at the top of the page (they rotate every few seconds)
   showcase: [
+    { project: "quotestudio", laptop: "screenshots/quotestudio/client-quote.webp", phone: "screenshots/quotestudio/mobile-quote.webp" },
     { project: "dripgalore", laptop: "screenshots/dripgalore/home.jpg", phone: "screenshots/dripgalore/mobile-shop.jpg" },
     { project: "bookthelook", laptop: "screenshots/bookthelook/home.webp", phone: "screenshots/bookthelook/mobile-calendar.webp" },
     { project: "matchthefit", laptop: "screenshots/matchthefit/upload.jpg" },
@@ -48,9 +49,11 @@ const PORTFOLIO = {
     "I'm a self-taught full-stack developer based in Milton Keynes. Since graduating, I've been building real, deployed " +
       "projects and learning the whole journey: planning, building the front end and back end, handling data, and putting " +
       "it live on my own domain.",
-    "My latest project, Book the Look, is a demo booking system for a hair studio: customer accounts, an owner dashboard, " +
-      "email reminders and an AI help assistant, with the database itself guaranteeing that no time slot can be double-booked. " +
-      "I built it in phases, testing as I went, and it runs on Cloudflare Workers with automatic checks on every push.",
+    "My latest project, Quote Studio, is the quote system my own business runs on: clients request a quote, I adjust an " +
+      "automatically calculated price and send it, and they accept it, ask questions or book a call from a private link. " +
+      "It's built with Next.js and Supabase, prices are always recalculated on the server, and it runs on Cloudflare for free.",
+    "Before that I built Book the Look, a demo booking system for a hair studio, where the database itself guarantees that " +
+      "no time slot can be double-booked, and DripGalore, a demo shop with Stripe test checkout.",
     "My degree combined technology with business: web application development, SQL, cloud computing with AWS, systems " +
       "analysis, data analytics and project management. That means I can talk to stakeholders, turn requirements into " +
       "a working product, and understand why it matters to the business.",
@@ -59,14 +62,46 @@ const PORTFOLIO = {
   // What employers look for: grouped so a recruiter can scan quickly
   skills: [
     { group: "Languages", icon: "code", items: ["Python", "JavaScript", "TypeScript", "HTML", "CSS", "SQL"] },
-    { group: "Front end", icon: "layout", items: ["React", "Vite", "Responsive design", "Accessibility", "Progressive Web Apps"] },
-    { group: "Back end & data", icon: "database", items: ["REST/JSON APIs", "Payments (Stripe)", "Hono", "Database design", "SQLite (Cloudflare D1)", "Authentication & security", "Email notifications", "Scheduled jobs (cron)", "Web scraping", "Vector databases"] },
+    { group: "Front end", icon: "layout", items: ["React", "Next.js", "Vite", "Tailwind CSS", "Responsive design", "Accessibility", "Progressive Web Apps"] },
+    { group: "Back end & data", icon: "database", items: ["REST/JSON APIs", "Payments (Stripe)", "Hono", "Database design", "PostgreSQL (Supabase)", "SQLite (Cloudflare D1)", "Authentication & security", "Email notifications", "Scheduled jobs (cron)", "Web scraping", "Vector databases"] },
     { group: "Cloud & DevOps", icon: "cloud", items: ["Git & GitHub", "GitHub Actions (CI)", "Automated testing", "Cloudflare Workers", "Cloudflare", "Vercel", "AWS", "Continuous deployment"] },
     { group: "AI", icon: "spark", items: ["LLM integration", "Machine learning models", "Computer vision"] },
     { group: "Professional", icon: "briefcase", items: ["Requirements gathering", "Systems analysis", "Agile / Scrum", "Project management", "GDPR & data protection"] },
   ],
 
   projects: [
+    {
+      id: "quotestudio", // used in review links: don't change once reviews exist
+      kind: "business", // "demo", "personal", "business" (my own business) or "client": shown on the review page
+      note: "Quote Studio is the quote system for my own web design business, designed and built by me. It's live and real: new clients use it to request and accept quotes. Screenshots use an invented sample business.",
+      title: "Quote Studio: quote and client portal for my business",
+      year: "2026",
+      summary: "The system my web design business runs on: clients request a quote, I fine-tune an automatically calculated price and send it, and they accept it, ask questions or book a call from a private link.",
+      problem: "Quoting by email is slow and easy to get wrong: prices vary, details get lost in threads, and clients can't easily say yes. I wanted a professional, consistent process that costs nothing to run.",
+      built: [
+        "A multi-step quote form with spam protection (Cloudflare Turnstile and a honeypot), confirmation emails to the client and an alert to me.",
+        "An admin area with magic-link sign-in that drafts a price from my catalogue (standard or founding-client pricing, rush fees, care plans), which I can edit before sending.",
+        "Prices stored as whole pence and always recalculated on the server, so nothing priced in the browser can be trusted or tampered with.",
+        "A private quote page per client, using a random 32-byte link of which only a hash is stored: accept with a typed name, ask questions in a message thread, or book a call through an embedded Cal.com calendar.",
+        "Quote versions, viewed tracking, expiry and reminder emails, plus a daily job that keeps the free database awake and deletes old data as promised in the privacy notice.",
+        "Row Level Security on every table with no public access, GDPR-ready privacy notice and terms, and a Cloudflare build that fails if any secret would end up in the code.",
+      ],
+      learned: "How to design a real business workflow end to end, how to keep money and secrets safe on the server, and how to run a Next.js app on Cloudflare's free plan.",
+      stack: ["TypeScript", "React", "Next.js", "Tailwind CSS", "PostgreSQL (Supabase)", "SQL", "Database design", "Authentication & security", "Email notifications", "Scheduled jobs (cron)", "Cloudflare Workers", "Cloudflare", "Responsive design", "Accessibility", "Automated testing", "GitHub Actions (CI)", "Git & GitHub", "GDPR & data protection", "Requirements gathering"],
+      live: "https://quote4u.fsdportfolio.com",
+      code: "", // the repository is private
+      // Screenshots of how the site works, in order. Shown on the project's review page.
+      screenshots: [
+        { src: "screenshots/quotestudio/home.webp", caption: "The home page: packages with \"from\" prices and demo sites, with full prices only in the admin area." },
+        { src: "screenshots/quotestudio/quote-form.webp", caption: "The quote form: six quick steps, about three minutes, no prices shown." },
+        { src: "screenshots/quotestudio/admin-request.webp", caption: "A request in the admin area: standard and founding-client prices worked out on the server, and the message thread with the client." },
+        { src: "screenshots/quotestudio/admin-builder.webp", caption: "The quote builder: standard or founding pricing, rush delivery and editable line items, with totals recalculated on the server." },
+        { src: "screenshots/quotestudio/client-quote.webp", caption: "The client's private quote page, with an itemised price and a personal note." },
+        { src: "screenshots/quotestudio/client-quote-accept.webp", caption: "The details and payment terms, and accepting with a typed full name." },
+        { src: "screenshots/quotestudio/client-booking.webp", caption: "Book a call back, video call or face-to-face meeting from real availability." },
+        { src: "screenshots/quotestudio/mobile-quote.webp", caption: "The quote page on a phone." },
+      ],
+    },
     {
       id: "dripgalore", // used in review links: don't change once reviews exist
       kind: "demo", // "demo", "personal" or "client": shown on the review page
@@ -200,27 +235,27 @@ const PORTFOLIO = {
       { name: "Advanced Web Application Development", year: "Year 2",
         connection: "Server-side logic, sessions and data-driven pages: the back half of full-stack. DripGalore's checkout API and Book the Look's sign-in and owner dashboard apply this module at real-world scale.",
         skills: ["Web development", "Back-end development", "Database design"],
-        usedIn: ["dripgalore", "bookthelook"] },
+        usedIn: ["quotestudio", "dripgalore", "bookthelook"] },
       { name: "Web Application Development", year: "Year 1",
         connection: "Front-end foundations: semantic HTML, CSS layout and how browsers talk to servers. This portfolio is hand-written HTML, CSS and JavaScript built on exactly these basics.",
         skills: ["HTML", "CSS", "Web development"],
-        usedIn: ["dripgalore", "portfolio", "bookthelook"] },
+        usedIn: ["quotestudio", "dripgalore", "portfolio", "bookthelook"] },
       { name: "Structured Query Language", year: "Year 2",
         connection: "Writing and refining SQL queries. Book the Look runs on SQLite (Cloudflare D1), using transactions and constraints so two people can never book the same time.",
         skills: ["SQL", "Database design"],
-        usedIn: ["dripgalore", "bookthelook"] },
+        usedIn: ["quotestudio", "dripgalore", "bookthelook"] },
       { name: "Data Management", year: "Year 1",
         connection: "Designing databases with tables, keys and relationships. I used this to design Book the Look's schema, where a key on every 30-minute block makes double-booking impossible.",
         skills: ["Database design", "Data modelling"],
-        usedIn: ["dripgalore", "bookthelook"] },
+        usedIn: ["quotestudio", "dripgalore", "bookthelook"] },
       { name: "Programming Fundamentals", year: "Year 1",
         connection: "Logic, functions and debugging: the habits behind everything I write, from the Python in MatchTheFit to the TypeScript in Book the Look.",
         skills: ["Programming fundamentals", "Problem solving", "Debugging"],
-        usedIn: ["dripgalore", "matchthefit", "bookthelook"] },
+        usedIn: ["quotestudio", "dripgalore", "matchthefit", "bookthelook"] },
       { name: "Systems Analysis and Design", year: "Year 1",
         connection: "Turning a business need into a system design. Every project starts here: who uses it, what they need to do, and what the system must guarantee.",
         skills: ["Systems analysis", "Requirements gathering", "UML modelling"],
-        usedIn: ["dripgalore", "bookthelook", "matchthefit"] },
+        usedIn: ["quotestudio", "dripgalore", "bookthelook", "matchthefit"] },
       { name: "Cloud Computing with AWS", year: "Year 2",
         connection: "Cloud ideas such as serverless functions, managed databases and DNS. I now deploy with Cloudflare Workers, Cloudflare DNS and Vercel, which are built on the same ideas.",
         skills: ["AWS", "Cloud computing"],
@@ -228,15 +263,15 @@ const PORTFOLIO = {
       { name: "Technology Regulations, Ethics, Sustainability and Security", year: "Year 2",
         connection: "Data protection and security by design. It shaped how DripGalore re-checks every price on the server, how Book the Look stores passwords and hides contact details, and how MatchTheFit collects data within each site's terms.",
         skills: ["GDPR & data protection", "Cyber security awareness"],
-        usedIn: ["dripgalore", "bookthelook", "matchthefit"] },
+        usedIn: ["quotestudio", "dripgalore", "bookthelook", "matchthefit"] },
       { name: "Managing Technology Projects", year: "Year 2",
         connection: "Agile planning and delivering in small steps. Book the Look was built in eight planned phases, each tested and deployed before the next began.",
         skills: ["Agile / Scrum", "Project management"],
-        usedIn: ["bookthelook"] },
+        usedIn: ["quotestudio", "bookthelook"] },
       { name: "Business Technology Project", year: "Year 3",
         connection: "My final-year project: researching, planning and delivering a technology solution on my own. It's the same end-to-end process I follow on every project here.",
         skills: ["Independent project delivery", "Research", "Web development"],
-        usedIn: ["dripgalore", "bookthelook", "matchthefit", "portfolio"] },
+        usedIn: ["quotestudio", "dripgalore", "bookthelook", "matchthefit", "portfolio"] },
     ],
   },
 };

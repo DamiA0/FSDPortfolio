@@ -44,7 +44,7 @@ function starsHTML(value, size = "") {
 const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
 // Demo sites and personal projects say so clearly, so nobody mistakes them for client work
-const KIND_LABELS = { demo: "Demo site", personal: "Personal project" };
+const KIND_LABELS = { demo: "Demo site", personal: "Personal project", business: "My own business" };
 const isClientWork = (p) => !p.kind || p.kind === "client";
 function projectNoticeHTML(p) {
   if (isClientWork(p)) return "";

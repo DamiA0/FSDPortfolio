@@ -56,7 +56,7 @@ function renderPage(p) {
 
     <section class="page-section" aria-labelledby="reviews-heading">
       <h2 id="reviews-heading">${isClientWork(p) ? "What clients say" : "What people say"}</h2>
-      ${isClientWork(p) ? "" : `<p class="hint">Reviews from people who have tried ${esc(shortTitle(p))}. As it's ${p.kind === "demo" ? "a demo" : "a personal project"}, these aren't from paying clients.</p>`}
+      ${isClientWork(p) ? "" : `<p class="hint">Reviews from people who have tried ${esc(shortTitle(p))}. As it's ${p.kind === "demo" ? "a demo" : p.kind === "business" ? "my own business tool" : "a personal project"}, these aren't from paying clients.</p>`}
       <div id="reviews-list"><p class="empty">Loading reviews…</p></div>
     </section>`;
 

@@ -422,7 +422,7 @@ $("year").textContent = new Date().getFullYear();
     .map((s) => ({ ...s, p: P.projects.find((p) => p.id === s.project) }))
     .filter((s) => s.p && s.p.live);
   if (!items.length) return;
-  const KIND = { demo: "Demo site", personal: "Personal project", client: "Client site" };
+  const KIND = { demo: "Demo site", personal: "Personal project", business: "My own business", client: "Client site" };
   const name = (p) => p.title.split(":")[0];
   const img = (src, alt, i, w, h) =>
     `<img src="${esc(src)}" alt="${esc(alt)}" width="${w}" height="${h}" ${i ? 'loading="lazy"' : ""} decoding="async">`;

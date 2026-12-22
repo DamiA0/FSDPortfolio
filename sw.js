@@ -5,7 +5,7 @@
 //  below (v1 → v2) so visitors get the new version.
 // =============================================================
 
-const CACHE = "portfolio-v15";
+const CACHE = "portfolio-v16";
 
 const FILES = [
   "/",
