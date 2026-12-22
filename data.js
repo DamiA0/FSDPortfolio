@@ -97,7 +97,7 @@ const PORTFOLIO = {
       screenshots: [
         { src: "screenshots/quotestudio/home.webp", caption: "The home page, with the limited offer price shown against the normal price." },
         { src: "screenshots/quotestudio/services.webp", caption: "Packages with \"from\" prices: the normal price struck through and the 50% offer in red, shown only while offer places remain." },
-        { src: "screenshots/quotestudio/quote-form.webp", caption: "The quote form: six quick steps, about three minutes, no prices shown." },
+        { src: "screenshots/quotestudio/quote-form.webp", caption: "The quote form: six quick steps, about three minutes, with only \"from\" prices shown." },
         { src: "screenshots/quotestudio/admin-request.webp", caption: "A request in the admin area: standard and founding-client prices worked out on the server, and the message thread with the client." },
         { src: "screenshots/quotestudio/admin-prices.webp", caption: "The admin price list: every package at standard, offer and rush prices, add-ons, care plans and how many offer places are used." },
         { src: "screenshots/quotestudio/admin-builder.webp", caption: "The quote builder: standard or founding pricing, rush delivery and editable line items, with totals recalculated on the server." },
