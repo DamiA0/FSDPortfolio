@@ -3,14 +3,68 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Solomon Adepoju | Full-Stack Developer</title>
-  <meta name="description" content="Solomon Adepoju builds websites, booking systems and online shops for small businesses. Freelance full-stack developer in Milton Keynes, UK.">
+  <title>FSD Portfolio | Solomon Adepoju, Full-Stack Developer in Milton Keynes</title>
+  <meta name="description" content="FSD Portfolio: Solomon Adepoju, freelance full-stack developer (FSD) in Milton Keynes, UK. Websites, booking systems and online shops for small businesses.">
+  <link rel="canonical" href="https://fsdportfolio.com/">
 
   <!-- Social sharing preview -->
-  <meta property="og:title" content="Solomon Adepoju | Full-Stack Developer">
+  <meta property="og:site_name" content="FSD Portfolio">
+  <meta property="og:url" content="https://fsdportfolio.com/">
+  <meta property="og:title" content="FSD Portfolio | Solomon Adepoju, Full-Stack Developer">
   <meta property="og:description" content="Websites, booking systems and online shops for small businesses. See my live sites.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="/icons/icon-512.png">
+  <meta property="og:image" content="https://fsdportfolio.com/icons/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Tells search engines the site's name and who it belongs to -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://fsdportfolio.com/#website",
+        "url": "https://fsdportfolio.com/",
+        "name": "FSD Portfolio",
+        "alternateName": [
+          "FSD",
+          "FSDPortfolio",
+          "fsdportfolio.com",
+          "Solomon Adepoju"
+        ],
+        "inLanguage": "en-GB",
+        "publisher": {
+          "@id": "https://fsdportfolio.com/#person"
+        }
+      },
+      {
+        "@type": "ProfilePage",
+        "url": "https://fsdportfolio.com/",
+        "isPartOf": {
+          "@id": "https://fsdportfolio.com/#website"
+        },
+        "mainEntity": {
+          "@id": "https://fsdportfolio.com/#person"
+        }
+      },
+      {
+        "@type": "Person",
+        "@id": "https://fsdportfolio.com/#person",
+        "name": "Solomon Adepoju",
+        "url": "https://fsdportfolio.com/",
+        "jobTitle": "Full-Stack Developer",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Milton Keynes",
+          "addressCountry": "GB"
+        },
+        "sameAs": [
+          "https://github.com/DamiA0"
+        ]
+      }
+    ]
+  }
+  </script>
 
   <!-- PWA -->
   <link rel="manifest" href="/manifest.webmanifest">
@@ -60,7 +114,7 @@
         <p class="eyebrow" id="hero-location"></p>
         <div class="hero-head">
           <button type="button" class="avatar hero-avatar" id="hero-avatar" aria-label="View profile photo"></button>
-          <h1>Hi, I'm <span class="accent" id="hero-name"></span>.</h1>
+          <h1>Hi, I'm <span class="accent" id="hero-name">Solomon Adepoju</span>.</h1>
         </div>
         <p class="typed-line">
           <span class="sr-only" id="role-static"></span>
@@ -129,6 +183,7 @@
   </main>
 
   <footer class="site-footer container">
+    <p>FSD Portfolio (full-stack developer) · Need a website? <a href="https://quote4u.fsdportfolio.com">Get a free quote at Quote4U</a></p>
     <p>© <span id="year"></span> Solomon Adepoju · Built from scratch with HTML, CSS &amp; JavaScript · Installable as an app</p>
   </footer>
 

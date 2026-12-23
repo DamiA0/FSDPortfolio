@@ -16,7 +16,13 @@ if (!project) {
     <p class="lead">That project doesn't exist or has moved.</p>
     <p class="page-actions"><a class="btn" href="/#projects">See all projects</a></p>`;
 } else {
-  document.title = `${shortTitle(project)} reviews | Solomon Adepoju`;
+  document.title = `${project.title} | FSD Portfolio`;
+  // Each project gets its own description and address in search results
+  document.querySelector('meta[name="description"]').content = project.summary;
+  const canonical = document.createElement("link");
+  canonical.rel = "canonical";
+  canonical.href = `https://fsdportfolio.com/review.html?p=${encodeURIComponent(project.id)}`;
+  document.head.append(canonical);
   renderPage(project);
   loadReviews(project);
 }
