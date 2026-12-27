@@ -12,11 +12,11 @@ const PORTFOLIO = {
   shortName: "Solomon",
   roles: ["Full-Stack Developer", "Websites for small businesses", "Booking systems & online shops", "AI-powered web apps"],
   eyebrow: "Freelance full-stack developer · Milton Keynes, UK",
-  location: "Milton Keynes, UK · Open to relocation",
+  location: "Milton Keynes, UK",
   intro:
     "I design and build websites and web apps for small businesses: booking systems, online shops and custom tools " +
     "that work on any phone. I handle everything from the first idea to a live site on your own domain.",
-  jobsNote: "Also open to full-time junior developer roles.",
+  jobsNote: "", // e.g. "Also open to full-time roles." (hidden while empty),
 
   email: "sadepoju0@outlook.com",
   github: "https://github.com/DamiA0",
@@ -25,7 +25,7 @@ const PORTFOLIO = {
 
   // Profile card in the About section
   photo: "",    // add a square photo e.g. "photo.webp" (your initials show until then)
-  availability: "Open to junior full-stack roles",
+  availability: "", // e.g. "Available for new projects" (hidden while empty),
 
   // Where client reviews are stored (the Cloudflare Worker in reviews-api/)
   reviewsApi: "https://reviews-api.fsdportfolio.com",
@@ -46,7 +46,7 @@ const PORTFOLIO = {
   ],
 
   about: [
-    "I'm a self-taught full-stack developer based in Milton Keynes. Since graduating, I've been building real, deployed " +
+    "I'm a full-stack developer based in Milton Keynes. Since graduating, I've been building real, deployed " +
       "projects and learning the whole journey: planning, building the front end and back end, handling data, and putting " +
       "it live on my own domain.",
     "My latest project, Quote Studio, is the quote system my own business runs on: clients request a quote, I adjust an " +
